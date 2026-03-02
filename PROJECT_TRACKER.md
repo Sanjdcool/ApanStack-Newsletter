@@ -1,5 +1,5 @@
 # Letterstack Project Tracker
-> Last Updated: 2026-03-01 | Resume from: B02 T5.3
+> Last Updated: 2026-03-02 | Resume from: B02 T5.4
 
 ## Local Dev Setup
 - PostgreSQL 15: localhost:5432, db=letterstack, pw=aadya
@@ -48,6 +48,7 @@
 - [x] B02 T4.5: health check verification completed (`GET /api/health` confirms DB connectivity with healthy/unhealthy responses; unit test added at tests/unit/health-route.test.ts for both 200 and 503 paths)
 - [x] B02 T5.1: `README.md` refreshed to current feature set and beta status (implemented capabilities, known gaps, accurate scripts, and next milestones aligned with tracker)
 - [x] B02 T5.2: environment variable docs verified and aligned (`.env.example` expanded to include webhook, pricing, Razorpay, R2, and compatibility vars used in code; `Letterstack_Implementation/Shared/Environment_Setup.md` rewritten to mirror current env keys and canonical source)
+- [x] B02 T5.3: beta tag process completed (`v1.0.0-beta` annotated tag created and pushed after sanitizing git history to remove leaked token blocked by push protection)
 
 ## Priority Sprint Sequence (Project Completion Roadmap)
 
@@ -156,7 +157,7 @@ S09 ✅ → S10 ✅ → S11 ✅ → Testing ✅ — monetization infrastructure 
 | TS  | Testing Strategy | ✅ DONE | 169/169 tests pass (119 unit + 50 integration) |
 | S19 | Contextual Cards | ✅ DONE | Standalone feature, no deps on S06-S08 |
 | B01 | Beta Sprint 01 | DONE | Onboarding/invite/feedback/security/mobile pass completed; retrospective added |
-| B02 | Beta Sprint 02 | IN PROGRESS | T1.1 + T1.2 + T1.3 + T1.4 + T1.5 + T1.6 + T2.1 + T2.2 + T2.3 + T2.4 + T2.5 + T3.1 + T3.2 + T3.3 + T3.4 + T3.5 + T4.1 + T4.2 + T4.3 + T4.4 + T4.5 + T5.1 + T5.2 complete; next: T5.3 create beta tag prep |
+| B02 | Beta Sprint 02 | IN PROGRESS | T1.1 + T1.2 + T1.3 + T1.4 + T1.5 + T1.6 + T2.1 + T2.2 + T2.3 + T2.4 + T2.5 + T3.1 + T3.2 + T3.3 + T3.4 + T3.5 + T4.1 + T4.2 + T4.3 + T4.4 + T4.5 + T5.1 + T5.2 + T5.3 complete; next: T5.4 launch post draft |
 | S12 | AI Writing Tools | ⬜ NOT STARTED | Vercel AI SDK, content scoring |
 | S13-S23 | Advanced features | ⬜ NOT STARTED | AI platform, social, agents |
 

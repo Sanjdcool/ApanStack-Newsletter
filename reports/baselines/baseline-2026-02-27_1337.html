@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letterstack Sprint Audit</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',-apple-system,sans-serif; background:#0a0a1a; color:#e0e0e0; padding:24px; }
+  h1 { font-size:26px; background:linear-gradient(135deg,#f97316,#ec4899); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:4px; }
+  .sub { color:#666; font-size:13px; margin-bottom:28px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:28px; }
+  .card { background:#111827; border:1px solid #1f2937; border-radius:10px; padding:18px; text-align:center; }
+  .card .n { font-size:32px; font-weight:700; }
+  .card .l { font-size:11px; color:#6b7280; text-transform:uppercase; letter-spacing:.8px; margin-top:6px; }
+  .orange .n { color:#f97316; } .pink .n { color:#ec4899; } .green .n { color:#34d399; }
+  .blue .n { color:#60a5fa; } .yellow .n { color:#fbbf24; } .red .n { color:#f87171; }
+  .prog-bg { height:20px; background:#111827; border-radius:10px; overflow:hidden; border:1px solid #1f2937; margin-bottom:6px; }
+  .prog-fill { height:100%; background:linear-gradient(90deg,#f97316,#ec4899); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#fff; min-width:36px; }
+  .prog-label { display:flex; justify-content:space-between; font-size:12px; color:#6b7280; margin-bottom:24px; }
+  .section { margin-bottom:28px; }
+  .section-title { font-size:16px; font-weight:600; margin-bottom:10px; }
+  table { width:100%; border-collapse:collapse; background:#111827; border-radius:8px; overflow:hidden; font-size:12px; }
+  th { background:#0f172a; text-align:left; padding:8px 12px; color:#6b7280; font-size:11px; text-transform:uppercase; letter-spacing:.5px; }
+  td { padding:7px 12px; border-top:1px solid #1f2937; }
+  tr:hover td { background:#0f172a; }
+  .route { font-family:monospace; color:#a78bfa; }
+  .badge { display:inline-block; padding:1px 6px; border-radius:4px; font-size:10px; font-weight:700; }
+  .badge-GET { background:#065f46; color:#6ee7b7; }
+  .badge-POST { background:#1e3a5f; color:#93c5fd; }
+  .badge-PUT { background:#713f12; color:#fcd34d; }
+  .badge-DELETE { background:#7f1d1d; color:#fca5a5; }
+  .badge-PATCH { background:#4c1d95; color:#c4b5fd; }
+  .badge-server { background:#1e3a5f; color:#93c5fd; }
+  .badge-client { background:#064e3b; color:#6ee7b7; }
+</style>
+</head>
+<body>
+<h1>🔎 Letterstack Sprint Audit</h1>
+<p class="sub">Generated February 27, 2026 at 01:37 PM</p>
+
+<div class="cards">
+  <div class="card orange"><div class="n">111</div><div class="l">API Routes</div></div>
+  <div class="card pink"><div class="n">71</div><div class="l">Pages</div></div>
+  <div class="card blue"><div class="n">62</div><div class="l">Prisma Models</div></div>
+  <div class="card green"><div class="n">34</div><div class="l">Wired Pages</div></div>
+  <div class="card yellow"><div class="n">171</div><div class="l">fetch() Calls</div></div>
+  <div class="card red"><div class="n">44</div><div class="l">Unwired APIs</div></div>
+</div>
+
+<div class="prog-bg"><div class="prog-fill" style="width:48%">48%</div></div>
+<div class="prog-label"><span>Page → API Wiring Coverage</span><span>34 / 71 pages wired</span></div>
+
+<div class="section">
+  <div class="section-title">🟢 API Routes (111)</div>
+  <table><thead><tr><th>Route</th><th>Methods</th><th>File</th></tr></thead><tbody>
+  <tr><td class="route">/api/admin/sync-subscriptions</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/admin/sync-subscriptions/route.ts</td></tr><tr><td class="route">/api/ai</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/ai/route.ts</td></tr><tr><td class="route">/api/analytics/campaign-stats</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/analytics/campaign-stats/route.ts</td></tr><tr><td class="route">/api/analytics/engagement-overview</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/analytics/engagement-overview/route.ts</td></tr><tr><td class="route">/api/analytics/subscriber-growth</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/analytics/subscriber-growth/route.ts</td></tr><tr><td class="route">/api/auth/signin</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/auth/signin/route.ts</td></tr><tr><td class="route">/api/auth/signup</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/auth/signup/route.ts</td></tr><tr><td class="route">/api/auth/[...nextauth]</td><td></td><td style="color:#6b7280;font-size:11px">app/api/auth/[...nextauth]/route.ts</td></tr><tr><td class="route">/api/billing/create-checkout</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/billing/create-checkout/route.ts</td></tr><tr><td class="route">/api/billing/portal</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/billing/portal/route.ts</td></tr><tr><td class="route">/api/bookmarks</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/bookmarks/route.ts</td></tr><tr><td class="route">/api/bookmarks/[postId]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-DELETE">DELETE</span></td><td style="color:#6b7280;font-size:11px">app/api/bookmarks/[postId]/route.ts</td></tr><tr><td class="route">/api/branding</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PUT">PUT</span></td><td style="color:#6b7280;font-size:11px">app/api/branding/route.ts</td></tr><tr><td class="route">/api/campaigns</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/campaigns/route.ts</td></tr><tr><td class="route">/api/campaigns/schedule</td><td><span class="badge badge-POST">POST</span> <span class="badge badge-DELETE">DELETE</span></td><td style="color:#6b7280;font-size:11px">app/api/campaigns/schedule/route.ts</td></tr><tr><td class="route">/api/campaigns/send</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/campaigns/send/route.ts</td></tr><tr><td class="route">/api/campaigns/test</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/campaigns/test/route.ts</td></tr><tr><td class="route">/api/campaigns/[id]/preview</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/campaigns/[id]/preview/route.ts</td></tr><tr><td class="route">/api/campaigns/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-DELETE">DELETE</span></td><td style="color:#6b7280;font-size:11px">app/api/campaigns/[id]/route.ts</td></tr><tr><td class="route">/api/campaigns/[id]/spam-check</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/campaigns/[id]/spam-check/route.ts</td></tr><tr><td class="route">/api/campaigns/[id]/status</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/campaigns/[id]/status/route.ts</td></tr><tr><td class="route">/api/cards/reorder</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/cards/reorder/route.ts</td></tr><tr><td class="route">/api/cards</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/cards/route.ts</td></tr><tr><td class="route">/api/cards/[id]/click</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/cards/[id]/click/route.ts</td></tr><tr><td class="route">/api/cards/[id]</td><td><span class="badge badge-DELETE">DELETE</span> <span class="badge badge-PATCH">PATCH</span></td><td style="color:#6b7280;font-size:11px">app/api/cards/[id]/route.ts</td></tr><tr><td class="route">/api/challenges/requests</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/challenges/requests/route.ts</td></tr><tr><td class="route">/api/challenges/requests/[id]/respond</td><td><span class="badge badge-POST">POST</span> <span class="badge badge-PATCH">PATCH</span></td><td style="color:#6b7280;font-size:11px">app/api/challenges/requests/[id]/respond/route.ts</td></tr><tr><td class="route">/api/challenges/requests/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-DELETE">DELETE</span> <span class="badge badge-PATCH">PATCH</span></td><td style="color:#6b7280;font-size:11px">app/api/challenges/requests/[id]/route.ts</td></tr><tr><td class="route">/api/challenges</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/challenges/route.ts</td></tr><tr><td class="route">/api/challenges/submissions</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/challenges/submissions/route.ts</td></tr><tr><td class="route">/api/challenges/submissions/[id]</td><td><span class="badge badge-DELETE">DELETE</span> <span class="badge badge-PATCH">PATCH</span></td><td style="color:#6b7280;font-size:11px">app/api/challenges/submissions/[id]/route.ts</td></tr><tr><td class="route">/api/challenges/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-DELETE">DELETE</span> <span class="badge badge-PATCH">PATCH</span></td><td style="color:#6b7280;font-size:11px">app/api/challenges/[id]/route.ts</td></tr><tr><td class="route">/api/challenges/[id]/submissions</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/challenges/[id]/submissions/route.ts</td></tr><tr><td class="route">/api/chat/direct</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/chat/direct/route.ts</td></tr><tr><td class="route">/api/chat/direct/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/chat/direct/[id]/route.ts</td></tr><tr><td class="route">/api/chat/reactions</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/chat/reactions/route.ts</td></tr><tr><td class="route">/api/chat/replies</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/chat/replies/route.ts</td></tr><tr><td class="route">/api/chat/replies/[id]</td><td><span class="badge badge-DELETE">DELETE</span> <span class="badge badge-PATCH">PATCH</span></td><td style="color:#6b7280;font-size:11px">app/api/chat/replies/[id]/route.ts</td></tr><tr><td class="route">/api/chat/settings</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PATCH">PATCH</span></td><td style="color:#6b7280;font-size:11px">app/api/chat/settings/route.ts</td></tr><tr><td class="route">/api/chat/threads</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/chat/threads/route.ts</td></tr><tr><td class="route">/api/chat/threads/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-DELETE">DELETE</span> <span class="badge badge-PATCH">PATCH</span></td><td style="color:#6b7280;font-size:11px">app/api/chat/threads/[id]/route.ts</td></tr><tr><td class="route">/api/drip/sequences</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/drip/sequences/route.ts</td></tr><tr><td class="route">/api/drip/sequences/[id]/enroll</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/drip/sequences/[id]/enroll/route.ts</td></tr><tr><td class="route">/api/drip/sequences/[id]</td><td><span class="badge badge-DELETE">DELETE</span> <span class="badge badge-PATCH">PATCH</span></td><td style="color:#6b7280;font-size:11px">app/api/drip/sequences/[id]/route.ts</td></tr><tr><td class="route">/api/drip/sequences/[id]/steps</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span> <span class="badge badge-DELETE">DELETE</span></td><td style="color:#6b7280;font-size:11px">app/api/drip/sequences/[id]/steps/route.ts</td></tr><tr><td class="route">/api/health</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/health/route.ts</td></tr><tr><td class="route">/api/jobs/profile</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/jobs/profile/route.ts</td></tr><tr><td class="route">/api/jobs</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/jobs/route.ts</td></tr><tr><td class="route">/api/jobs/toggle</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/jobs/toggle/route.ts</td></tr><tr><td class="route">/api/jobs/[id]/apply</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/jobs/[id]/apply/route.ts</td></tr><tr><td class="route">/api/jobs/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PUT">PUT</span> <span class="badge badge-DELETE">DELETE</span></td><td style="color:#6b7280;font-size:11px">app/api/jobs/[id]/route.ts</td></tr><tr><td class="route">/api/mentorship/match</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/mentorship/match/route.ts</td></tr><tr><td class="route">/api/mentorship/mentee</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/mentorship/mentee/route.ts</td></tr><tr><td class="route">/api/mentorship/mentors</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/mentorship/mentors/route.ts</td></tr><tr><td class="route">/api/mentorship/mentors/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PUT">PUT</span> <span class="badge badge-DELETE">DELETE</span></td><td style="color:#6b7280;font-size:11px">app/api/mentorship/mentors/[id]/route.ts</td></tr><tr><td class="route">/api/mentorship/payouts</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span> <span class="badge badge-DELETE">DELETE</span></td><td style="color:#6b7280;font-size:11px">app/api/mentorship/payouts/route.ts</td></tr><tr><td class="route">/api/mentorship/plans</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/mentorship/plans/route.ts</td></tr><tr><td class="route">/api/mentorship/plans/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PUT">PUT</span> <span class="badge badge-DELETE">DELETE</span></td><td style="color:#6b7280;font-size:11px">app/api/mentorship/plans/[id]/route.ts</td></tr><tr><td class="route">/api/mentorship/plans/[id]/subscribe</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/mentorship/plans/[id]/subscribe/route.ts</td></tr><tr><td class="route">/api/mentorship/programs</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/mentorship/programs/route.ts</td></tr><tr><td class="route">/api/mentorship/programs/[id]/enroll</td><td><span class="badge badge-POST">POST</span> <span class="badge badge-DELETE">DELETE</span></td><td style="color:#6b7280;font-size:11px">app/api/mentorship/programs/[id]/enroll/route.ts</td></tr><tr><td class="route">/api/mentorship/programs/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PUT">PUT</span> <span class="badge badge-DELETE">DELETE</span></td><td style="color:#6b7280;font-size:11px">app/api/mentorship/programs/[id]/route.ts</td></tr><tr><td class="route">/api/mentorship/reviews</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/mentorship/reviews/route.ts</td></tr><tr><td class="route">/api/mentorship/reviews/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PUT">PUT</span> <span class="badge badge-DELETE">DELETE</span></td><td style="color:#6b7280;font-size:11px">app/api/mentorship/reviews/[id]/route.ts</td></tr><tr><td class="route">/api/mentorship/sessions</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/mentorship/sessions/route.ts</td></tr><tr><td class="route">/api/mentorship/sessions/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PUT">PUT</span></td><td style="color:#6b7280;font-size:11px">app/api/mentorship/sessions/[id]/route.ts</td></tr><tr><td class="route">/api/monetize/discounts</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/monetize/discounts/route.ts</td></tr><tr><td class="route">/api/monetize/orders</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/monetize/orders/route.ts</td></tr><tr><td class="route">/api/monetize/products</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/monetize/products/route.ts</td></tr><tr><td class="route">/api/monetize/products/upload-file</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/monetize/products/upload-file/route.ts</td></tr><tr><td class="route">/api/monetize/revenue</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/monetize/revenue/route.ts</td></tr><tr><td class="route">/api/notifications</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/notifications/route.ts</td></tr><tr><td class="route">/api/onboarding</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/onboarding/route.ts</td></tr><tr><td class="route">/api/orders/[id]/download</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/orders/[id]/download/route.ts</td></tr><tr><td class="route">/api/posts/import</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/posts/import/route.ts</td></tr><tr><td class="route">/api/posts</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/posts/route.ts</td></tr><tr><td class="route">/api/posts/view</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/posts/view/route.ts</td></tr><tr><td class="route">/api/posts/[id]/access</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/posts/[id]/access/route.ts</td></tr><tr><td class="route">/api/posts/[id]/comments</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/posts/[id]/comments/route.ts</td></tr><tr><td class="route">/api/posts/[id]/like</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/posts/[id]/like/route.ts</td></tr><tr><td class="route">/api/posts/[id]/report</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/posts/[id]/report/route.ts</td></tr><tr><td class="route">/api/posts/[id]/restack</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/posts/[id]/restack/route.ts</td></tr><tr><td class="route">/api/posts/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-DELETE">DELETE</span> <span class="badge badge-PATCH">PATCH</span></td><td style="color:#6b7280;font-size:11px">app/api/posts/[id]/route.ts</td></tr><tr><td class="route">/api/public/homepage</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/public/homepage/route.ts</td></tr><tr><td class="route">/api/public/posts</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/public/posts/route.ts</td></tr><tr><td class="route">/api/publications</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/publications/route.ts</td></tr><tr><td class="route">/api/reader/checkout</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/reader/checkout/route.ts</td></tr><tr><td class="route">/api/referrals/codes</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/referrals/codes/route.ts</td></tr><tr><td class="route">/api/referrals/[code]/stats</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PATCH">PATCH</span></td><td style="color:#6b7280;font-size:11px">app/api/referrals/[code]/stats/route.ts</td></tr><tr><td class="route">/api/search</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/search/route.ts</td></tr><tr><td class="route">/api/settings</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PUT">PUT</span></td><td style="color:#6b7280;font-size:11px">app/api/settings/route.ts</td></tr><tr><td class="route">/api/sponsorships/inquire</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/sponsorships/inquire/route.ts</td></tr><tr><td class="route">/api/sponsorships/slots</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/sponsorships/slots/route.ts</td></tr><tr><td class="route">/api/sponsorships/[id]/confirm</td><td><span class="badge badge-PATCH">PATCH</span></td><td style="color:#6b7280;font-size:11px">app/api/sponsorships/[id]/confirm/route.ts</td></tr><tr><td class="route">/api/sponsorships/[id]/deliver</td><td><span class="badge badge-PATCH">PATCH</span></td><td style="color:#6b7280;font-size:11px">app/api/sponsorships/[id]/deliver/route.ts</td></tr><tr><td class="route">/api/subscribe</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/subscribe/route.ts</td></tr><tr><td class="route">/api/subscribers/add</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/subscribers/add/route.ts</td></tr><tr><td class="route">/api/subscribers/import</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/subscribers/import/route.ts</td></tr><tr><td class="route">/api/subscribers/me</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-DELETE">DELETE</span></td><td style="color:#6b7280;font-size:11px">app/api/subscribers/me/route.ts</td></tr><tr><td class="route">/api/subscribers</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/subscribers/route.ts</td></tr><tr><td class="route">/api/track/click/[campaignId]/[subscriberId]</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/track/click/[campaignId]/[subscriberId]/route.ts</td></tr><tr><td class="route">/api/track/open/[campaignId]/[subscriberId]</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/track/open/[campaignId]/[subscriberId]/route.ts</td></tr><tr><td class="route">/api/unsubscribe</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/unsubscribe/route.ts</td></tr><tr><td class="route">/api/users/block</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/users/block/route.ts</td></tr><tr><td class="route">/api/users/follow</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/users/follow/route.ts</td></tr><tr><td class="route">/api/users/mute</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/users/mute/route.ts</td></tr><tr><td class="route">/api/users/[username]/cards</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/users/[username]/cards/route.ts</td></tr><tr><td class="route">/api/verify-email</td><td><span class="badge badge-GET">GET</span></td><td style="color:#6b7280;font-size:11px">app/api/verify-email/route.ts</td></tr><tr><td class="route">/api/webhooks/razorpay</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/webhooks/razorpay/route.ts</td></tr><tr><td class="route">/api/webhooks/resend</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/webhooks/resend/route.ts</td></tr><tr><td class="route">/api/webhooks/stripe</td><td><span class="badge badge-POST">POST</span></td><td style="color:#6b7280;font-size:11px">app/api/webhooks/stripe/route.ts</td></tr>
+  </tbody></table>
+</div>
+
+<div class="section">
+  <div class="section-title">📄 Pages (71)</div>
+  <table><thead><tr><th>Route</th><th>Type</th><th>API Calls</th></tr></thead><tbody>
+  <tr>
+    <td class="route">/auth/signin</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/auth/signin</td>
+  </tr><tr>
+    <td class="route">/auth/signup</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/auth/signup</td>
+  </tr><tr>
+    <td class="route">/challenges/new</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/challenges</td>
+  </tr><tr>
+    <td class="route">/challenges</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/challenges?limit=12&status=OPEN, /api/challenges/requests?limit=12</td>
+  </tr><tr>
+    <td class="route">/challenges/requests/new</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/challenges/requests</td>
+  </tr><tr>
+    <td class="route">/challenges/requests/[id]</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/challenges/requests/${id}, /api/challenges/requests/${id}/respond, /api/challenges/requests/${id}/respond</td>
+  </tr><tr>
+    <td class="route">/challenges/[id]/manage</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/challenges/${id}, /api/challenges/${id}/submissions, /api/challenges/submissions/${submissionId}, /api/challenges/${id}, /api/challenges/${id}</td>
+  </tr><tr>
+    <td class="route">/challenges/[id]</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/challenges/${id}, /api/challenges/${id}/submissions</td>
+  </tr><tr>
+    <td class="route">/chat</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/analytics</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/billing</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/branding</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/campaigns/new</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/analytics/engagement-overview, /api/campaigns/${id}, /api/campaigns/test, /api/campaigns, /api/campaigns/send</td>
+  </tr><tr>
+    <td class="route">/dashboard/campaigns</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/cards</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/chat</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/export</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/jobs/new</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/jobs</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/monetize/discounts</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/monetize/discounts, /api/monetize/products, /api/monetize/discounts</td>
+  </tr><tr>
+    <td class="route">/dashboard/monetize/orders</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/monetize/orders</td>
+  </tr><tr>
+    <td class="route">/dashboard/monetize</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/monetize/products</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/monetize/products</td>
+  </tr><tr>
+    <td class="route">/dashboard/monetize/sponsorships</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/monetize/subscriptions</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/posts/edit/[id]</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/posts/${postId}, /api/posts/${postId}, /api/posts/${postId}</td>
+  </tr><tr>
+    <td class="route">/dashboard/posts/import</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/posts/new</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/posts</td>
+  </tr><tr>
+    <td class="route">/dashboard/posts</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/profile/connections</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/profile</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/referrals</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/settings</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/subscribers/add</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/subscribers/add</td>
+  </tr><tr>
+    <td class="route">/dashboard/subscribers/import</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/dashboard/subscribers</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/explore</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/home</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/jobs</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/jobs/[slug]</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/library</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/mentorship/become-mentor</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/mentorship/mentors</td>
+  </tr><tr>
+    <td class="route">/mentorship/book/[id]</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/mentorship/mentors/${mentorId}, /api/mentorship/sessions</td>
+  </tr><tr>
+    <td class="route">/mentorship/dashboard</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/mentorship/sessions?limit=20, /api/mentorship/mentors?userId=, /api/mentorship/programs?enrolled=true, /api/mentorship/programs?mentorId=${mentorProfile.id}, /api/mentorship/sessions?mentorId=${mentorProfile.id}&role=mentor, /api/mentorship/reviews?limit=5, /api/chat/direct</td>
+  </tr><tr>
+    <td class="route">/mentorship/how-it-works</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/mentorship/marketing</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/mentorship/mentors/me</td>
+  </tr><tr>
+    <td class="route">/mentorship/mentors</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/mentorship/mentors?${params}</td>
+  </tr><tr>
+    <td class="route">/mentorship/mentors/[id]/edit</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/mentorship/mentors/${mentorId}, /api/mentorship/mentors/${mentorId}</td>
+  </tr><tr>
+    <td class="route">/mentorship/mentors/[id]</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/mentorship/mentors/${mentorId}, /api/mentorship/reviews?mentorId=${mentorId}&limit=10, /api/chat/direct</td>
+  </tr><tr>
+    <td class="route">/mentorship</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/mentorship/mentors?limit=12, /api/mentorship/programs?limit=6, /api/mentorship/match?limit=6, /api/mentorship/mentors?${params}</td>
+  </tr><tr>
+    <td class="route">/mentorship/payouts</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/mentorship/payouts, /api/mentorship/payouts, /api/mentorship/payouts</td>
+  </tr><tr>
+    <td class="route">/mentorship/plans</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/mentorship/plans?mentorId=current, /api/mentorship/plans</td>
+  </tr><tr>
+    <td class="route">/mentorship/profile</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/mentorship/mentee, /api/settings, /api/mentorship/mentee</td>
+  </tr><tr>
+    <td class="route">/mentorship/programs/create</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/mentorship/programs</td>
+  </tr><tr>
+    <td class="route">/mentorship/programs</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/mentorship/programs?limit=50, /api/mentorship/programs?${params}</td>
+  </tr><tr>
+    <td class="route">/mentorship/programs/[id]</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/mentorship/programs/${programId}, /api/mentorship/programs/${programId}/enroll</td>
+  </tr><tr>
+    <td class="route">/mentorship/sessions/[id]</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/mentorship/sessions/${sessionId}, /api/mentorship/sessions/${sessionId}, /api/mentorship/sessions/${sessionId}, /api/mentorship/sessions/${sessionId}, /api/mentorship/reviews</td>
+  </tr><tr>
+    <td class="route">/onboarding</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/onboarding, /api/onboarding</td>
+  </tr><tr>
+    <td class="route">/</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/posts</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/public/posts?page=${currentPage}&limit=20</td>
+  </tr><tr>
+    <td class="route">/posts/[slug]</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/profile</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/r/[code]</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/stats</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/u/[handle]</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/unsubscribe</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/unsubscribe?token=${encodeURIComponent(token)}</td>
+  </tr><tr>
+    <td class="route">/user-posts</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/verify-email</td>
+    <td><span class="badge badge-client">Client</span></td>
+    <td style="color:#a78bfa;font-size:11px">/api/verify-email?token=${token}</td>
+  </tr><tr>
+    <td class="route">/[publicationSlug]/sponsor</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr><tr>
+    <td class="route">/[publicationSlug]/subscribe</td>
+    <td><span class="badge badge-server">Server</span></td>
+    <td style="color:#a78bfa;font-size:11px">—</td>
+  </tr>
+  </tbody></table>
+</div>
+
+
+<div class="section">
+  <div class="section-title">⚠️ API Routes With No Consumer (44)</div>
+  <table><thead><tr><th>Route</th><th>Methods</th></tr></thead><tbody>
+  <tr><td class="route">/api/admin/sync-subscriptions</td><td><span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/analytics/campaign-stats</td><td><span class="badge badge-GET">GET</span></td></tr><tr><td class="route">/api/analytics/subscriber-growth</td><td><span class="badge badge-GET">GET</span></td></tr><tr><td class="route">/api/auth/[...nextauth]</td><td></td></tr><tr><td class="route">/api/bookmarks</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/bookmarks/[postId]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-DELETE">DELETE</span></td></tr><tr><td class="route">/api/campaigns/[id]/preview</td><td><span class="badge badge-GET">GET</span></td></tr><tr><td class="route">/api/campaigns/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-DELETE">DELETE</span></td></tr><tr><td class="route">/api/campaigns/[id]/spam-check</td><td><span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/campaigns/[id]/status</td><td><span class="badge badge-GET">GET</span></td></tr><tr><td class="route">/api/challenges/requests/[id]/respond</td><td><span class="badge badge-POST">POST</span> <span class="badge badge-PATCH">PATCH</span></td></tr><tr><td class="route">/api/challenges/requests/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-DELETE">DELETE</span> <span class="badge badge-PATCH">PATCH</span></td></tr><tr><td class="route">/api/challenges/submissions/[id]</td><td><span class="badge badge-DELETE">DELETE</span> <span class="badge badge-PATCH">PATCH</span></td></tr><tr><td class="route">/api/challenges/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-DELETE">DELETE</span> <span class="badge badge-PATCH">PATCH</span></td></tr><tr><td class="route">/api/challenges/[id]/submissions</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/chat/reactions</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/chat/settings</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PATCH">PATCH</span></td></tr><tr><td class="route">/api/drip/sequences</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/drip/sequences/[id]/enroll</td><td><span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/drip/sequences/[id]</td><td><span class="badge badge-DELETE">DELETE</span> <span class="badge badge-PATCH">PATCH</span></td></tr><tr><td class="route">/api/drip/sequences/[id]/steps</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span> <span class="badge badge-DELETE">DELETE</span></td></tr><tr><td class="route">/api/health</td><td><span class="badge badge-GET">GET</span></td></tr><tr><td class="route">/api/jobs/profile</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/jobs/[id]/apply</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/jobs/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PUT">PUT</span> <span class="badge badge-DELETE">DELETE</span></td></tr><tr><td class="route">/api/mentorship/mentors/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PUT">PUT</span> <span class="badge badge-DELETE">DELETE</span></td></tr><tr><td class="route">/api/mentorship/plans/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PUT">PUT</span> <span class="badge badge-DELETE">DELETE</span></td></tr><tr><td class="route">/api/mentorship/plans/[id]/subscribe</td><td><span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/mentorship/programs/[id]/enroll</td><td><span class="badge badge-POST">POST</span> <span class="badge badge-DELETE">DELETE</span></td></tr><tr><td class="route">/api/mentorship/programs/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PUT">PUT</span> <span class="badge badge-DELETE">DELETE</span></td></tr><tr><td class="route">/api/mentorship/reviews/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PUT">PUT</span> <span class="badge badge-DELETE">DELETE</span></td></tr><tr><td class="route">/api/mentorship/sessions/[id]</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PUT">PUT</span></td></tr><tr><td class="route">/api/monetize/products/upload-file</td><td><span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/orders/[id]/download</td><td><span class="badge badge-GET">GET</span></td></tr><tr><td class="route">/api/publications</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/reader/checkout</td><td><span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/referrals/[code]/stats</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-PATCH">PATCH</span></td></tr><tr><td class="route">/api/subscribers/import</td><td><span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/subscribers/me</td><td><span class="badge badge-GET">GET</span> <span class="badge badge-DELETE">DELETE</span></td></tr><tr><td class="route">/api/track/click/[campaignId]/[subscriberId]</td><td><span class="badge badge-GET">GET</span></td></tr><tr><td class="route">/api/track/open/[campaignId]/[subscriberId]</td><td><span class="badge badge-GET">GET</span></td></tr><tr><td class="route">/api/webhooks/razorpay</td><td><span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/webhooks/resend</td><td><span class="badge badge-POST">POST</span></td></tr><tr><td class="route">/api/webhooks/stripe</td><td><span class="badge badge-POST">POST</span></td></tr>
+  </tbody></table>
+</div>
+
+<div class="section">
+  <div class="section-title">🗄️ Prisma Models (62)</div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;background:#111827;padding:14px;border-radius:8px;border:1px solid #1f2937">
+  <span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">User</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">Account</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">Session</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">VerificationToken</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">Publication</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">Post</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">PostLike</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">PostComment</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">PostRestack</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">PostView</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">UserFollow</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">UserBlock</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">UserMute</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">ContentReport</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">Subscriber</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">EmailCampaign</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">SubscriberEngagement</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">Product</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">Order</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">Discount</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">PaymentSettings</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">ChatThread</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">ChatReply</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">ChatReaction</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">ChatReadStatus</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">DirectConversation</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">DirectMessage</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">JobSeekerProfile</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">JobListing</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">JobApplication</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">MentorProfile</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">MenteeProfile</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">MentorshipSession</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">GroupMentorshipProgram</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">GroupProgramEnrollment</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">MentorReview</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">MentorshipPlan</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">MentorshipPlanSubscription</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">ChallengeRequest</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">Challenge</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">ChallengeResponse</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">ChallengeSubmission</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">ContextualCard</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">PostSummary</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">SocialConnection</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">SocialPost</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">UserAIProvider</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">SubscriberSnapshot</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">StyleProfile</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">PayoutMethod</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">PayoutTransaction</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">WebhookEvent</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">SponsorshipSlot</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">Sponsorship</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">ReferralCode</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">Referral</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">DripSequence</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">DripStep</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">DripEnrollment</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">Notification</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">Bookmark</span><span style="background:#1e3a5f;color:#93c5fd;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">ReadingStreak</span>
+  </div>
+</div>
+</body></html>

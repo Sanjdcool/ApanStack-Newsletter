@@ -1,0 +1,12 @@
+ ⚠ "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+AI API error: Response {
+  status: 403,
+  statusText: '',
+  headers: Headers { 'content-type': 'application/json' },
+  body: ReadableStream { locked: false, state: 'readable', supportsBYOB: true },
+  bodyUsed: false,
+  ok: false,
+  redirected: false,
+  type: 'default',
+  url: ''
+}

@@ -1,0 +1,2394 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// User/Creator Model
+model User {
+  id                String   @id @default(cuid())
+  email             String   @unique
+  emailVerified     DateTime?
+  name              String?
+  password          String?
+  image             String?
+  
+  // Stripe Integration
+  stripeCustomerId  String?  @unique
+  stripeAccountId   String?  @unique
+  
+  // Subscription Tier
+  subscriptionTier  SubscriptionTier @default(FREE)
+  
+  // Onboarding
+  onboardingCompleted Boolean @default(false)
+  hasExistingNewsletter Boolean?
+  previousPlatform  String?
+  emailListSize     String?
+  howHeardAboutUs   String?
+  
+  // Job Seeker / Hiring Mode
+  isJobSeeker       Boolean  @default(false)
+  isHiring          Boolean  @default(false)
+  jobSeekerProfile  JobSeekerProfile?
+  
+  // Mentorship
+  isMentor          Boolean  @default(false)
+  isMentee          Boolean  @default(false)
+  mentorProfile     MentorProfile?
+  menteeProfile     MenteeProfile?
+  
+  // Relations
+  accounts          Account[]
+  sessions          Session[]
+  publications      Publication[]
+  chatThreads       ChatThread[]
+  chatReplies       ChatReply[]
+  jobApplications   JobApplication[]
+  
+  // Challenge Marketplace
+  challengeRequests     ChallengeRequest[]
+  challenges            Challenge[]
+  challengeResponses    ChallengeResponse[]
+  challengeSubmissions  ChallengeSubmission[]
+  
+  // Payout System
+  payoutMethods         PayoutMethod[]
+  payoutTransactions    PayoutTransaction[]
+  
+  // Sprint 19: Contextual Cards
+  contextualCards       ContextualCard[]
+  showContextualCards   Boolean  @default(true)
+  
+  // Sprint 20: Quick Read
+  preferQuickRead       Boolean  @default(false)
+  topicPreferences      String[] @default([])
+  
+  // Sprint 22: Social Cross-Posting
+  socialConnections     SocialConnection[]
+  socialPosts           SocialPost[]
+  
+  // Sprint 23: BYOK + Style Profiles
+  aiProviders           UserAIProvider[]
+  styleProfiles         StyleProfile[]
+
+  // Sprint 06: Audience Growth
+  referralCodes         ReferralCode[]
+
+  // Sprint 08: Reader Experience
+  notifications         Notification[]
+  bookmarks             Bookmark[]
+  readingStreak         ReadingStreak?
+
+  // Beta Sprint 01: Feedback
+  feedbacks             Feedback[]
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@map("users")
+}
+
+model InviteCode {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  usedBy    String?
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([usedAt])
+  @@map("invite_codes")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+// Publication Model
+model Publication {
+  id              String   @id @default(cuid())
+  userId          String
+  name            String
+  slug            String   @unique
+  description     String?  @db.Text
+  customDomain    String?  @unique
+  
+  // Branding
+  logo            String?
+  coverImage      String?  // Banner/Poster image
+  primaryColor    String   @default("#000000")
+  accentColor     String   @default("#0066ff")
+  fontFamily      String   @default("Inter")
+  
+  // Onboarding metadata
+  contentTags     String[] @default([])
+  publishFrequency String?
+  
+  // Email Settings
+  fromEmail       String?
+  fromName        String?
+  replyToEmail    String?
+  
+  // Monetization & Payments
+  isPaid          Boolean  @default(false)
+  monthlyPrice    Int?     // in cents
+  annualPrice     Int?     // in cents
+  
+  // Stripe Integration
+  stripeAccountId String?
+  stripeConnected Boolean  @default(false)
+  
+  // Pledge Settings
+  pledgeEnabled   Boolean  @default(false)
+  monthlyPledgeAmount  Decimal? @db.Decimal(10, 2)
+  annualPledgeAmount   Decimal? @db.Decimal(10, 2)
+  foundingPledgeAmount Decimal? @db.Decimal(10, 2)
+  pledgeCurrency  String   @default("USD") // USD or INR
+  
+  // Chat Settings
+  chatEnabled     Boolean  @default(true)
+  chatAccess      ChatAccessLevel @default(ALL_SUBSCRIBERS) // Who can view chat
+  chatThreadAccess ChatThreadAccessLevel @default(ALL_SUBSCRIBERS) // Who can start threads
+  
+  // Relations
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  posts           Post[]
+  subscribers     Subscriber[]
+  campaigns       EmailCampaign[]
+  products        Product[]
+  chatThreads     ChatThread[]
+  jobListings     JobListing[]
+  challenges      Challenge[]
+  subscriberSnapshots SubscriberSnapshot[]
+  sponsorshipSlots SponsorshipSlot[]
+
+  // Sprint 06: Audience Growth
+  referralCodes   ReferralCode[]
+  dripSequences   DripSequence[]
+
+  // Sprint 06: Custom subscribe page
+  customSubscribePageEnabled  Boolean @default(false)
+  customSubscribePageContent  Json?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@index([userId])
+  @@index([slug])
+  @@map("publications")
+}
+
+// Chat Access Level Enum
+enum ChatAccessLevel {
+  ALL_SUBSCRIBERS    // Free and paid subscribers can view
+  PAID_ONLY          // Only paid subscribers can view
+  CONTRIBUTORS_ONLY  // Only the publication owner/contributors
+}
+
+// Chat Thread Access Level Enum
+enum ChatThreadAccessLevel {
+  ALL_SUBSCRIBERS    // Anyone can start threads
+  PAID_ONLY          // Only paid subscribers can start threads
+  CONTRIBUTORS_ONLY  // Only publication owner can start threads
+}
+
+// Post Model
+model Post {
+  id              String   @id @default(cuid())
+  publicationId   String
+  title           String
+  slug            String
+  
+  // Content
+  contentJson     Json?    // Tiptap JSON
+  contentHtml     String?  @db.Text
+  excerpt         String?  @db.Text
+  
+  // Status
+  status          PostStatus @default(DRAFT)
+  isPaidContent   Boolean  @default(false)
+  
+  // Scheduling
+  scheduledAt     DateTime?
+  publishedAt     DateTime?
+  
+  // SEO
+  metaTitle       String?
+  metaDescription String?
+  ogImage         String?
+  
+  // Categories
+  tags            String[]
+  
+  // Engagement metrics (for Top filter)
+  viewCount       Int      @default(0)
+  likeCount       Int      @default(0)
+  commentCount    Int      @default(0)
+  restackCount    Int      @default(0)
+  
+  // Relations
+  publication     Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  campaigns       EmailCampaign[]
+  likes           PostLike[]
+  comments        PostComment[]
+  restacks        PostRestack[]
+  views           PostView[]
+  challengeSubmission ChallengeSubmission?
+  
+  // Sprint 20: Quick Read summary
+  summary         PostSummary?
+  
+  // Sprint 22: Social cross-posts
+  socialPosts     SocialPost[]
+
+  // Sprint 08: Bookmarks
+  bookmarks       Bookmark[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@unique([publicationId, slug])
+  @@index([publicationId])
+  @@index([status])
+  @@index([publishedAt])
+  @@index([publicationId, status, publishedAt])
+  @@index([publicationId, status, createdAt])
+  @@map("posts")
+}
+
+// Post Engagement Models
+model PostLike {
+  id        String   @id @default(cuid())
+  postId    String
+  
+  // Can be either a registered user or a subscriber
+  userId    String?
+  email     String?  // For anonymous likes by email
+  
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now())
+  
+  @@unique([postId, userId])
+  @@unique([postId, email])
+  @@index([postId])
+  @@map("post_likes")
+}
+
+model PostComment {
+  id        String   @id @default(cuid())
+  postId    String
+  parentId  String?  // For nested replies
+  
+  // Author info
+  authorName  String
+  authorEmail String
+  authorImage String?
+  
+  content   String   @db.Text
+  
+  // Moderation
+  isApproved Boolean @default(true)
+  
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  parent    PostComment? @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   PostComment[] @relation("CommentReplies")
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@index([postId])
+  @@index([parentId])
+  @@map("post_comments")
+}
+
+model PostRestack {
+  id        String   @id @default(cuid())
+  postId    String
+  
+  // Restacker info
+  userId    String?
+  email     String?
+  name      String?
+  comment   String?  @db.Text // Optional comment when restacking
+  
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now())
+  
+  @@unique([postId, userId])
+  @@unique([postId, email])
+  @@index([postId])
+  @@map("post_restacks")
+}
+
+// Post View/Reading History Model
+model PostView {
+  id        String   @id @default(cuid())
+  postId    String
+  
+  // Viewer info (can be email or userId)
+  userId    String?
+  email     String?
+  
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt // Track last viewed time
+  
+  @@unique([postId, userId])
+  @@unique([postId, email])
+  @@index([postId])
+  @@index([userId])
+  @@index([email])
+  @@map("post_views")
+}
+
+// User Follow Model - Track newsletter/author follows
+model UserFollow {
+  id              String   @id @default(cuid())
+  
+  // Follower info (can be email or userId)
+  followerEmail   String?
+  followerUserId  String?
+  
+  // Target (publication being followed OR user email being followed)
+  publicationId   String?
+  followedEmail   String?   // For following individual commenters/users
+  
+  createdAt       DateTime @default(now())
+  
+  @@unique([followerEmail, publicationId])
+  @@unique([followerUserId, publicationId])
+  @@unique([followerEmail, followedEmail])
+  @@unique([followerUserId, followedEmail])
+  @@index([publicationId])
+  @@index([followedEmail])
+  @@map("user_follows")
+}
+
+// User Block Model - Block other users from seeing your content
+model UserBlock {
+  id              String   @id @default(cuid())
+  
+  // Blocker info
+  blockerEmail    String?
+  blockerUserId   String?
+  
+  // Blocked user
+  blockedEmail    String?
+  blockedUserId   String?
+  
+  createdAt       DateTime @default(now())
+  
+  @@unique([blockerEmail, blockedEmail])
+  @@unique([blockerUserId, blockedUserId])
+  @@map("user_blocks")
+}
+
+// User Mute Model - Mute notifications from specific users
+model UserMute {
+  id              String   @id @default(cuid())
+  
+  // Muter info
+  muterEmail      String?
+  muterUserId     String?
+  
+  // Muted user
+  mutedEmail      String?
+  mutedUserId     String?
+  
+  createdAt       DateTime @default(now())
+  
+  @@unique([muterEmail, mutedEmail])
+  @@unique([muterUserId, mutedUserId])
+  @@map("user_mutes")
+}
+
+// Content Report Model - Report posts or comments
+model ContentReport {
+  id              String   @id @default(cuid())
+  
+  // Reporter info
+  reporterEmail   String
+  reporterName    String?
+  
+  // Content being reported
+  postId          String?
+  commentId       String?
+  
+  // Report details
+  reason          ReportReason
+  description     String?  @db.Text
+  
+  // Status
+  status          ReportStatus @default(PENDING)
+  resolvedAt      DateTime?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@index([postId])
+  @@index([commentId])
+  @@index([status])
+  @@map("content_reports")
+}
+
+enum ReportReason {
+  SPAM
+  HARASSMENT
+  HATE_SPEECH
+  MISINFORMATION
+  VIOLENCE
+  COPYRIGHT
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  REVIEWED
+  RESOLVED
+  DISMISSED
+}
+
+// Subscriber Model
+model Subscriber {
+  id                    String   @id @default(cuid())
+  publicationId         String
+  email                 String
+  
+  // Status
+  status                SubscriberStatus @default(ACTIVE)
+  subscriptionType      SubscriptionType @default(FREE)
+  
+  // Stripe
+  stripeSubscriptionId  String?  @unique
+  
+  // Customization
+  firstName             String?
+  lastName              String?
+  tags                  String[]
+  customFields          Json?
+  
+  // Dates
+  subscribedAt          DateTime @default(now())
+  unsubscribedAt        DateTime?
+  confirmedAt           DateTime?
+  bouncedAt             DateTime?
+  complainedAt          DateTime?
+  bounceReason          String?
+  
+  // Email verification
+  verificationToken     String?  @unique
+  verificationExpiry    DateTime?
+  
+  // Unsubscribe
+  unsubscribeToken      String?  @unique
+  
+  // GDPR
+  gdprConsent           Boolean  @default(false)
+  gdprConsentAt         DateTime?
+  gdprConsentIp         String?
+  deletedAt             DateTime?
+  
+  // Sprint 06: Referral tracking
+  referralCodeId        String?
+
+  // Relations
+  publication           Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  engagements           SubscriberEngagement[]
+  referral              Referral?
+  dripEnrollments       DripEnrollment[]
+  
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  
+  @@unique([publicationId, email])
+  @@index([publicationId])
+  @@index([status])
+  @@index([subscriptionType])
+  @@index([publicationId, status, subscribedAt])
+  @@index([deletedAt])
+  @@map("subscribers")
+}
+
+// Email Campaign Model
+model EmailCampaign {
+  id              String   @id @default(cuid())
+  publicationId   String
+  postId          String?
+  
+  // Content
+  subjectLine     String
+  previewText     String?
+  htmlContent     String   @db.Text
+  textContent     String?  @db.Text
+  
+  // Status
+  status          CampaignStatus @default(DRAFT)
+  
+  // Stats
+  totalSent       Int      @default(0)
+  totalOpened     Int      @default(0)
+  totalClicked    Int      @default(0)
+  totalBounced    Int      @default(0)
+  totalUnsubscribed Int    @default(0)
+  
+  // Dates
+  scheduledAt     DateTime?
+  sentAt          DateTime?
+  
+  // Relations
+  publication     Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  post            Post?       @relation(fields: [postId], references: [id])
+  engagements     SubscriberEngagement[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@index([publicationId])
+  @@index([status])
+  @@index([sentAt])
+  @@map("email_campaigns")
+}
+
+// Subscriber Engagement Model
+model SubscriberEngagement {
+  id              String   @id @default(cuid())
+  subscriberId    String
+  campaignId      String
+  
+  // Actions
+  opened          Boolean  @default(false)
+  clicked         Boolean  @default(false)
+  linksClicked    String[]
+  
+  // Timestamps
+  openedAt        DateTime?
+  clickedAt       DateTime?
+  
+  // Relations
+  subscriber      Subscriber    @relation(fields: [subscriberId], references: [id], onDelete: Cascade)
+  campaign        EmailCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@unique([subscriberId, campaignId])
+  @@index([subscriberId])
+  @@index([campaignId])
+  @@map("subscriber_engagements")
+}
+
+// Enums
+enum SubscriptionTier {
+  FREE
+  PRO
+  BUSINESS
+}
+
+enum PostStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum SubscriberStatus {
+  PENDING
+  ACTIVE
+  UNSUBSCRIBED
+  BOUNCED
+  COMPLAINED
+}
+
+enum SubscriptionType {
+  FREE
+  PAID
+}
+
+enum CampaignStatus {
+  DRAFT
+  QUEUED
+  SENDING
+  SENT
+  FAILED
+}
+
+// Product Model (for digital products & paid subscriptions)
+model Product {
+  id              String   @id @default(cuid())
+  publicationId   String
+  
+  name            String
+  description     String?  @db.Text
+  
+  // Pricing
+  price           Int      // in cents
+  currency        String   @default("USD")
+  
+  // Product type
+  type            ProductType @default(SUBSCRIPTION)
+  
+  // Status
+  status          ProductStatus @default(DRAFT)
+  
+  // Stripe
+  stripePriceId   String?
+  stripeProductId String?
+  
+  // Digital Download
+  fileKey         String?  // R2 object key (never exposed directly)
+  fileSize        Int?     // bytes
+  fileMimeType    String?
+  
+  // Relations
+  publication     Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  orders          Order[]
+  discounts       Discount[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@index([publicationId])
+  @@index([status])
+  @@map("products")
+}
+
+// Order Model
+model Order {
+  id              String   @id @default(cuid())
+  publicationId   String
+  productId       String
+  
+  // Customer info
+  customerEmail   String
+  customerName    String?
+  
+  // Payment
+  amount          Int      // in cents
+  currency        String   @default("USD")
+  paymentProvider String   // "stripe" or "razorpay"
+  paymentId       String?  // external payment ID
+  
+  // Status
+  status          OrderStatus @default(PENDING)
+  
+  // Discount
+  discountId      String?
+  discountAmount  Int?     // in cents
+  
+  // Dates
+  paidAt          DateTime?
+  refundedAt      DateTime?
+
+  // Digital Download
+  downloadCount       Int       @default(0)
+  maxDownloads        Int       @default(3)
+  downloadExpiresAt   DateTime?
+  
+  // Relations
+  product         Product  @relation(fields: [productId], references: [id])
+  discount        Discount? @relation(fields: [discountId], references: [id])
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@index([publicationId])
+  @@index([productId])
+  @@index([status])
+  @@index([customerEmail])
+  @@map("orders")
+}
+
+// Discount Model
+model Discount {
+  id              String   @id @default(cuid())
+  publicationId   String
+  
+  // Discount details
+  name            String
+  code            String
+  
+  // Type and value
+  type            DiscountType @default(PERCENTAGE)
+  value           Int      // percentage or fixed amount in cents
+  
+  // Restrictions
+  firstTimeOnly   Boolean  @default(false)
+  maxUses         Int?
+  usedCount       Int      @default(0)
+  
+  // Product scope
+  productId       String?  // null means all products
+  
+  // Validity
+  status          DiscountStatus @default(ACTIVE)
+  expiresAt       DateTime?
+  
+  // Relations
+  product         Product? @relation(fields: [productId], references: [id])
+  orders          Order[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@unique([publicationId, code])
+  @@index([publicationId])
+  @@index([status])
+  @@map("discounts")
+}
+
+// Payment Gateway Settings
+model PaymentSettings {
+  id              String   @id @default(cuid())
+  publicationId   String   @unique
+  
+  // Stripe
+  stripeEnabled   Boolean  @default(false)
+  stripeAccountId String?
+  stripeConnected Boolean  @default(false)
+  
+  // Razorpay
+  razorpayEnabled Boolean  @default(false)
+  razorpayKeyId   String?
+  // razorpayKeySecret removed — store this in RAZORPAY_KEY_SECRET env var instead
+  razorpayAccountId String?
+  
+  // Default
+  defaultGateway  String?  // "stripe" or "razorpay"
+  country         String   @default("US")
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("payment_settings")
+}
+
+enum ProductType {
+  SUBSCRIPTION
+  ONE_TIME
+  DIGITAL_DOWNLOAD
+}
+
+enum ProductStatus {
+  DRAFT
+  LIVE
+  ARCHIVED
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  REFUNDED
+  FAILED
+  CANCELLED
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED
+}
+
+enum DiscountStatus {
+  ACTIVE
+  INACTIVE
+  EXPIRED
+  DELETED
+}
+
+// ==================== CHAT MODELS ====================
+
+// Chat Thread - Main conversation thread in a publication's chat space
+model ChatThread {
+  id              String   @id @default(cuid())
+  publicationId   String
+  authorId        String?  // User who created the thread (nullable for anonymous)
+  authorEmail     String   // Email of the author
+  
+  // Content
+  content         String   @db.Text
+  
+  // Thread settings
+  isPinned        Boolean  @default(false)
+  isLocked        Boolean  @default(false) // Prevent new replies
+  isDeleted       Boolean  @default(false) // Soft delete
+  
+  // Engagement
+  replyCount      Int      @default(0)
+  
+  // Relations
+  publication     Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  author          User?       @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  replies         ChatReply[]
+  readStatuses    ChatReadStatus[]
+  reactions       ChatReaction[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@index([publicationId, createdAt])
+  @@index([publicationId, isPinned, createdAt])
+  @@map("chat_threads")
+}
+
+// Chat Reply - Replies to threads (supports up to 3 levels of nesting)
+model ChatReply {
+  id              String   @id @default(cuid())
+  threadId        String
+  authorId        String?  // User who created the reply (nullable for anonymous)
+  authorEmail     String   // Email of the author
+  parentReplyId   String?  // For nested replies (reply to a reply)
+  rootReplyId     String?  // The top-level reply this belongs to
+  
+  // Content
+  content         String   @db.Text
+  
+  // Nesting level (1 = direct reply to thread, 2 = reply to reply, 3 = max depth)
+  depth           Int      @default(1)
+  
+  // Soft delete
+  isDeleted       Boolean  @default(false)
+  
+  // Relations
+  thread          ChatThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  author          User?      @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  parentReply     ChatReply? @relation("ReplyToReply", fields: [parentReplyId], references: [id], onDelete: Cascade)
+  childReplies    ChatReply[] @relation("ReplyToReply")
+  reactions       ChatReaction[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@index([threadId, createdAt])
+  @@index([parentReplyId])
+  @@map("chat_replies")
+}
+
+// Chat Reaction - Emoji reactions on threads and replies
+model ChatReaction {
+  id              String   @id @default(cuid())
+  threadId        String?
+  replyId         String?
+  userId          String
+  userEmail       String
+  emoji           String   // e.g., "👍", "❤️", "🔥", "👏", "😂"
+  
+  thread          ChatThread? @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  reply           ChatReply?  @relation(fields: [replyId], references: [id], onDelete: Cascade)
+  
+  createdAt       DateTime @default(now())
+  
+  @@unique([threadId, userId, emoji])
+  @@unique([replyId, userId, emoji])
+  @@index([threadId])
+  @@index([replyId])
+  @@map("chat_reactions")
+}
+
+// Chat Read Status - Track what users have read
+model ChatReadStatus {
+  id              String   @id @default(cuid())
+  threadId        String
+  userId          String
+  lastReadAt      DateTime @default(now())
+  
+  thread          ChatThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  
+  @@unique([threadId, userId])
+  @@index([threadId])
+  @@map("chat_read_status")
+}
+
+// Direct Message Conversation - 1-on-1 messaging between users
+model DirectConversation {
+  id              String   @id @default(cuid())
+  
+  // Participants (always 2 users)
+  participant1Id  String
+  participant2Id  String
+  
+  // Last message preview
+  lastMessageAt   DateTime @default(now())
+  lastMessagePreview String? @db.VarChar(200)
+  
+  // Messages
+  messages        DirectMessage[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@unique([participant1Id, participant2Id])
+  @@index([participant1Id])
+  @@index([participant2Id])
+  @@map("direct_conversations")
+}
+
+// Direct Message - Individual messages in a conversation
+model DirectMessage {
+  id              String   @id @default(cuid())
+  conversationId  String
+  senderId        String
+  senderEmail     String
+  
+  // Content
+  content         String   @db.Text
+  
+  // Read status
+  isRead          Boolean  @default(false)
+  readAt          DateTime?
+  
+  // Soft delete
+  isDeleted       Boolean  @default(false)
+  
+  // Relations
+  conversation    DirectConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  
+  createdAt       DateTime @default(now())
+  
+  @@index([conversationId, createdAt])
+  @@index([senderId])
+  @@map("direct_messages")
+}
+
+// Job Seeker Profile - Extended profile for job seekers
+model JobSeekerProfile {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Professional Info
+  headline        String?  @db.VarChar(200)
+  bio             String?  @db.Text
+  resumeUrl       String?
+  portfolioUrl    String?
+  linkedinUrl     String?
+  githubUrl       String?
+  websiteUrl      String?
+  
+  // Job Preferences
+  jobTypes        String[] // FULL_TIME, PART_TIME, CONTRACT, FREELANCE, INTERNSHIP
+  workModes       String[] // REMOTE, HYBRID, ONSITE
+  salaryMin       Int?
+  salaryMax       Int?
+  salaryCurrency  String?  @default("USD")
+  availableFrom   DateTime?
+  
+  // Skills & Experience
+  skills          String[]
+  experienceYears Int?
+  currentRole     String?
+  currentCompany  String?
+  location        String?
+  willingToRelocate Boolean @default(false)
+  
+  // Industries interested in
+  industries      String[]
+  
+  // Visibility
+  isPublic        Boolean  @default(true)  // Visible to recruiters
+  showSalary      Boolean  @default(false)
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("job_seeker_profiles")
+}
+
+// Job Listing Model
+model JobListing {
+  id              String   @id @default(cuid())
+  publicationId   String
+  publication     Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  
+  // Job Details
+  title           String
+  slug            String
+  description     String   @db.Text
+  shortDescription String? @db.VarChar(300)
+  
+  // Company Info (can be different from publication)
+  companyName     String
+  companyLogo     String?
+  companyWebsite  String?
+  
+  // Job Type
+  jobType         JobType  @default(FULL_TIME)
+  workMode        WorkMode @default(ONSITE)
+  experienceLevel ExperienceLevel @default(MID)
+  
+  // Location & Salary
+  location        String?
+  salaryMin       Int?
+  salaryMax       Int?
+  salaryCurrency  String?  @default("USD")
+  showSalary      Boolean  @default(true)
+  
+  // Requirements
+  skills          String[]
+  industry        String?
+  
+  // Application
+  applicationUrl  String?  // External application link
+  applicationEmail String? // Email to apply
+  acceptInPlatform Boolean @default(true) // Accept applications through platform
+  
+  // Status
+  status          JobStatus @default(DRAFT)
+  isFeatured      Boolean   @default(false)
+  
+  // Dates
+  publishedAt     DateTime?
+  expiresAt       DateTime?
+  
+  // Stats
+  viewCount       Int      @default(0)
+  applicationCount Int     @default(0)
+  
+  // Relations
+  applications    JobApplication[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@unique([publicationId, slug])
+  @@index([status, publishedAt])
+  @@index([industry])
+  @@index([jobType])
+  @@index([workMode])
+  @@map("job_listings")
+}
+
+// Job Application Model
+model JobApplication {
+  id              String   @id @default(cuid())
+  jobId           String
+  job             JobListing @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  
+  // Applicant (can be logged in user or guest)
+  userId          String?
+  user            User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  
+  // Applicant Info (for guests or override)
+  applicantName   String
+  applicantEmail  String
+  resumeUrl       String?
+  coverLetter     String?  @db.Text
+  portfolioUrl    String?
+  linkedinUrl     String?
+  
+  // Status
+  status          ApplicationStatus @default(PENDING)
+  
+  // Notes (for recruiter)
+  recruiterNotes  String?  @db.Text
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@unique([jobId, applicantEmail])
+  @@index([jobId, status])
+  @@index([userId])
+  @@map("job_applications")
+}
+
+// Enums for Jobs
+enum JobType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  FREELANCE
+  INTERNSHIP
+}
+
+enum WorkMode {
+  REMOTE
+  HYBRID
+  ONSITE
+}
+
+enum ExperienceLevel {
+  ENTRY
+  MID
+  SENIOR
+  LEAD
+  EXECUTIVE
+}
+
+enum JobStatus {
+  DRAFT
+  PUBLISHED
+  PAUSED
+  CLOSED
+  EXPIRED
+}
+
+enum ApplicationStatus {
+  PENDING
+  REVIEWING
+  SHORTLISTED
+  INTERVIEWING
+  OFFERED
+  HIRED
+  REJECTED
+  WITHDRAWN
+}
+
+// ============================================
+// MENTORSHIP MARKETPLACE
+// ============================================
+
+// Mentor Profile - Users who offer mentorship
+model MentorProfile {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Profile Info
+  headline          String   // e.g. "Senior Engineer at Google | 10+ years in ML"
+  bio               String   @db.Text
+  profileImage      String?  // Profile photo URL
+  spokenLanguages   String[] @default([]) // ["English", "Hindi", "Spanish"]
+  introVideoUrl     String?  // Intro/demo video URL
+  
+  // Expertise & Background
+  expertise         String[] // ["Machine Learning", "System Design", "Career Growth"]
+  industries        String[] // ["Technology", "Finance", "Healthcare"]
+  yearsExperience   Int
+  currentRole       String?
+  currentCompany    String?
+  
+  // Pricing (pay-per-session model)
+  hourlyRate        Int      // in cents (e.g., 5000 = $50)
+  currency          String   @default("USD")
+  sessionDurations  Int[]    @default([30, 60]) // Available durations in minutes
+  
+  // Availability
+  isAvailable       Boolean  @default(true)
+  acceptingMentees  Boolean  @default(true)
+  maxMenteesPerMonth Int?
+  timezone          String   @default("UTC")
+  availabilitySlots Json?    // Weekly availability slots
+  
+  // External Links
+  calendlyUrl       String?
+  linkedinUrl       String?
+  portfolioUrl      String?
+  twitterUrl        String?
+  instagramUrl      String?  // Instagram profile URL
+  githubUrl         String?  // Github profile URL
+  
+  // Featured Content
+  featuredContent   Json?    // Array of featured content items
+  
+  // Visibility Settings
+  isDiscoverable    Boolean  @default(true)  // Show profile in public listings
+  openToInquiries   Boolean  @default(true)  // Accept new session requests
+  
+  // Stats & Ratings
+  totalSessions     Int      @default(0)
+  totalHours        Float    @default(0)
+  averageRating     Float    @default(0)
+  reviewCount       Int      @default(0)
+  responseTime      Int?     // Average response time in hours
+  
+  // Verification
+  isVerified        Boolean  @default(false)
+  isFeatured        Boolean  @default(false)
+  
+  // Relations
+  sessions          MentorshipSession[]
+  reviews           MentorReview[]
+  groupPrograms     GroupMentorshipProgram[]
+  mentorshipPlans   MentorshipPlan[]
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@index([isAvailable, averageRating])
+  @@index([expertise])
+  @@index([industries])
+  @@map("mentor_profiles")
+}
+
+// Mentee Profile - Users seeking mentorship
+model MenteeProfile {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Profile Info
+  headline          String?  // e.g. "Aspiring Data Scientist"
+  bio               String?  @db.Text
+  
+  // Social Links
+  linkedinUrl       String?  // LinkedIn profile URL
+  portfolioUrl      String?  // Personal website/portfolio URL
+  twitterHandle     String?  // Twitter/X handle
+  instagramUrl      String?  // Instagram profile URL
+  githubUrl         String?  // Github profile URL
+  
+  // Goals & Learning
+  goals             String[] // ["Land first ML job", "Learn system design"]
+  skillsToLearn     String[] // ["Python", "TensorFlow", "Interview Prep"]
+  currentSkills     String[] // Skills they already have
+  
+  // Career Stage
+  careerStage       CareerStage @default(EARLY_CAREER)
+  industries        String[] // Industries of interest
+  
+  // Preferences
+  preferredSessionType SessionType @default(ONE_ON_ONE)
+  budgetMin         Int?     // Min budget in cents per session
+  budgetMax         Int?     // Max budget in cents per session
+  preferredDuration Int      @default(60) // Preferred session duration in minutes
+  timezone          String   @default("UTC")
+  
+  // Stats
+  totalSessions     Int      @default(0)
+  totalHours        Float    @default(0)
+  
+  // Relations
+  sessions          MentorshipSession[]
+  reviewsGiven      MentorReview[]
+  enrollments       GroupProgramEnrollment[]
+  planSubscriptions MentorshipPlanSubscription[]
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@index([careerStage])
+  @@index([skillsToLearn])
+  @@map("mentee_profiles")
+}
+
+// Mentorship Session - Individual 1-on-1 or group sessions
+model MentorshipSession {
+  id                String   @id @default(cuid())
+  
+  // Participants
+  mentorId          String
+  mentor            MentorProfile @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  menteeId          String
+  mentee            MenteeProfile @relation(fields: [menteeId], references: [id], onDelete: Cascade)
+  
+  // Optional: Part of a group program
+  groupProgramId    String?
+  groupProgram      GroupMentorshipProgram? @relation(fields: [groupProgramId], references: [id])
+  
+  // Session Details
+  type              SessionType @default(ONE_ON_ONE)
+  status            SessionStatus @default(PENDING)
+  
+  // Scheduling
+  scheduledAt       DateTime
+  duration          Int      // in minutes
+  timezone          String   @default("UTC")
+  
+  // Meeting
+  meetingUrl        String?
+  meetingPlatform   String?  // "zoom", "google_meet", "calendly"
+  
+  // Pricing
+  price             Int      // in cents
+  currency          String   @default("USD")
+  isPaid            Boolean  @default(false)
+  
+  // Stripe Payment
+  stripePaymentId   String?
+  stripeTransferId  String?
+  
+  // Session Content
+  topic             String?
+  agenda            String?  @db.Text
+  menteeNotes       String?  @db.Text
+  mentorNotes       String?  @db.Text
+  
+  // Post-session
+  recordingUrl      String?
+  resourceLinks     String[]
+  
+  // Cancellation
+  cancelledAt       DateTime?
+  cancelledBy       String?  // "mentor" or "mentee"
+  cancellationReason String?
+  
+  // Review relation
+  review            MentorReview?
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@index([mentorId, status])
+  @@index([menteeId, status])
+  @@index([scheduledAt])
+  @@map("mentorship_sessions")
+}
+
+// Group Mentorship Program - Cohort-based micro-communities
+model GroupMentorshipProgram {
+  id                String   @id @default(cuid())
+  
+  // Mentor
+  mentorId          String
+  mentor            MentorProfile @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  
+  // Program Details
+  title             String
+  slug              String   @unique
+  description       String   @db.Text
+  shortDescription  String?
+  coverImage        String?
+  
+  // Topics & Learning
+  topics            String[] // ["Career Transitions", "Interview Prep"]
+  learningOutcomes  String[] // What mentees will achieve
+  prerequisites     String[] // Required skills/experience
+  targetAudience    String?  @db.Text
+  
+  // Capacity
+  maxParticipants   Int
+  currentParticipants Int    @default(0)
+  minParticipants   Int      @default(1)
+  
+  // Pricing
+  price             Int      // Total program price in cents
+  currency          String   @default("USD")
+  
+  // Schedule
+  startDate         DateTime
+  endDate           DateTime
+  totalSessions     Int      // Number of group sessions
+  sessionDuration   Int      @default(60) // Duration per session in minutes
+  schedule          Json?    // Recurring schedule info
+  
+  // Program Status
+  status            GroupProgramStatus @default(DRAFT)
+  
+  // Community Features
+  hasPrivateChat    Boolean  @default(true)
+  hasResourceLibrary Boolean @default(true)
+  
+  // Relations
+  enrollments       GroupProgramEnrollment[]
+  sessions          MentorshipSession[]
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@index([mentorId, status])
+  @@index([startDate])
+  @@index([topics])
+  @@map("group_mentorship_programs")
+}
+
+// Group Program Enrollment
+model GroupProgramEnrollment {
+  id                String   @id @default(cuid())
+  
+  programId         String
+  program           GroupMentorshipProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+  
+  menteeId          String
+  mentee            MenteeProfile @relation(fields: [menteeId], references: [id], onDelete: Cascade)
+  
+  // Status
+  status            EnrollmentStatus @default(PENDING)
+  
+  // Payment
+  isPaid            Boolean  @default(false)
+  stripePaymentId   String?
+  paidAt            DateTime?
+  
+  // Progress
+  sessionsAttended  Int      @default(0)
+  completionRate    Float    @default(0)
+  
+  enrolledAt        DateTime @default(now())
+  completedAt       DateTime?
+  
+  @@unique([programId, menteeId])
+  @@index([menteeId])
+  @@map("group_program_enrollments")
+}
+
+// Mentor Reviews & Ratings
+model MentorReview {
+  id                String   @id @default(cuid())
+  
+  // Session being reviewed
+  sessionId         String   @unique
+  session           MentorshipSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  
+  // Participants
+  mentorId          String
+  mentor            MentorProfile @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  menteeId          String
+  mentee            MenteeProfile @relation(fields: [menteeId], references: [id], onDelete: Cascade)
+  
+  // Rating (1-5 stars)
+  overallRating     Int      // 1-5
+  
+  // Detailed Ratings
+  knowledgeRating   Int?     // 1-5
+  communicationRating Int?   // 1-5
+  helpfulnessRating Int?     // 1-5
+  
+  // Review Content
+  title             String?
+  comment           String?  @db.Text
+  
+  // Visibility
+  isPublic          Boolean  @default(true)
+  
+  // Mentor Response
+  mentorResponse    String?  @db.Text
+  respondedAt       DateTime?
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@index([mentorId, overallRating])
+  @@map("mentor_reviews")
+}
+
+// Mentorship Plans - Structured learning paths
+model MentorshipPlan {
+  id                String   @id @default(cuid())
+  
+  // Mentor who created this plan
+  mentorId          String
+  mentor            MentorProfile @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  
+  // Plan Details
+  title             String   // e.g. "Frontend to Fullstack in 12 Weeks"
+  slug              String
+  description       String   @db.Text
+  shortDescription  String?
+  coverImage        String?
+  
+  // Learning Path
+  careerPath        String   // Target career path
+  goals             String[] // What the mentee will achieve
+  milestones        Json     // Structured milestones with tasks
+  
+  // Structure
+  durationWeeks     Int      // Plan duration in weeks
+  sessionsIncluded  Int      // Number of 1-on-1 sessions included
+  sessionDuration   Int      @default(60) // Minutes per session
+  
+  // Pricing
+  price             Int      // Total plan price in cents
+  currency          String   @default("USD")
+  
+  // What's Included
+  includedFeatures  String[] // ["Weekly 1-on-1", "Code Reviews", "Resume Review"]
+  
+  // Plan Type (for session-based plans)
+  planType          String   @default("subscription") // "intro", "subscription", "one-time"
+  welcomeMessage    String?  @db.Text
+  
+  // Status
+  isTemplate        Boolean  @default(false) // Can be used as template
+  isPublished       Boolean  @default(false)
+  isFree            Boolean  @default(false) // Free plans skip payment
+  isHidden          Boolean  @default(false) // Hide from public listing
+  
+  // Stats
+  subscriberCount   Int      @default(0)
+  completionRate    Float    @default(0)
+  
+  // Relations
+  subscriptions     MentorshipPlanSubscription[]
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@unique([mentorId, slug])
+  @@index([careerPath])
+  @@index([isPublished])
+  @@map("mentorship_plans")
+}
+
+// Mentorship Plan Subscription
+model MentorshipPlanSubscription {
+  id                String   @id @default(cuid())
+  
+  planId            String
+  plan              MentorshipPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  
+  menteeId          String
+  mentee            MenteeProfile @relation(fields: [menteeId], references: [id], onDelete: Cascade)
+  
+  // Status
+  status            PlanSubscriptionStatus @default(PENDING)
+  
+  // Progress
+  currentWeek       Int      @default(1)
+  currentMilestone  Int      @default(0)
+  sessionsUsed      Int      @default(0)
+  progressPercentage Float   @default(0)
+  milestoneProgress Json?    // Track completion of each milestone
+  
+  // Payment
+  isPaid            Boolean  @default(false)
+  stripePaymentId   String?
+  stripeSubscriptionId String?
+  paidAt            DateTime?
+  
+  // Timeline
+  startedAt         DateTime?
+  expectedEndDate   DateTime?
+  completedAt       DateTime?
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@unique([planId, menteeId])
+  @@index([menteeId])
+  @@map("mentorship_plan_subscriptions")
+}
+
+// Enums for Mentorship
+enum CareerStage {
+  STUDENT
+  EARLY_CAREER
+  MID_CAREER
+  SENIOR
+  CAREER_CHANGE
+  EXECUTIVE
+}
+
+enum SessionType {
+  ONE_ON_ONE
+  GROUP
+  ASYNC
+}
+
+enum SessionStatus {
+  PENDING
+  CONFIRMED
+  RESCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum GroupProgramStatus {
+  DRAFT
+  UPCOMING
+  ENROLLING
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum EnrollmentStatus {
+  PENDING
+  CONFIRMED
+  ACTIVE
+  COMPLETED
+  DROPPED
+  REFUNDED
+}
+
+enum PlanSubscriptionStatus {
+  PENDING
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
+// ==========================================
+// CHALLENGE MARKETPLACE MODELS
+// ==========================================
+
+// Challenge Request - "Challenge Me" posts from job seekers
+model ChallengeRequest {
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Request Details
+  title             String   // e.g., "Send me your toughest system design problem"
+  description       String   @db.Text
+  roleType          String   // e.g., "Backend Engineer", "Product Manager"
+  skillLevel        SkillLevel @default(MID)
+  
+  // Challenge Types they're open to
+  challengeTypes    String[] // e.g., ["system_design", "debugging", "optimization"]
+  
+  // Skills & Expertise
+  skills            String[]
+  industries        String[]
+  
+  // Availability
+  isActive          Boolean  @default(true)
+  availableFrom     DateTime @default(now())
+  
+  // Stats (denormalized for performance)
+  completedCount    Int      @default(0)
+  averageRating     Float?
+  successRate       Float?
+  
+  // Responses from companies
+  responses         ChallengeResponse[]
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@index([userId])
+  @@index([roleType])
+  @@index([skillLevel])
+  @@index([isActive])
+  @@map("challenge_requests")
+}
+
+// Challenge - Posted by recruiters/companies
+model Challenge {
+  id                String   @id @default(cuid())
+  creatorId         String
+  creator           User     @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  publicationId     String?
+  publication       Publication? @relation(fields: [publicationId], references: [id], onDelete: SetNull)
+  
+  // Challenge Details
+  title             String
+  description       String   @db.Text
+  problemStatement  String   @db.Text
+  evaluationCriteria String  @db.Text
+  
+  // Company Info (optional for anonymous challenges)
+  companyName       String?
+  companyLogo       String?
+  companyUrl        String?
+  isAnonymous       Boolean  @default(false)
+  
+  // Categorization
+  category          ChallengeCategory
+  roleType          String   // e.g., "Software Engineer", "Marketing Manager"
+  difficulty        ChallengeDifficulty @default(INTERMEDIATE)
+  skills            String[]
+  industries        String[]
+  
+  // Requirements
+  minSkillLevel     SkillLevel @default(MID)
+  estimatedTime     Int      // in hours
+  wordLimit         Int?     // for newsletter submission
+  
+  // Rewards
+  rewardType        RewardType
+  rewardDescription String   @db.Text
+  cashReward        Float?   // if cash prize
+  
+  // Timeline
+  status            ChallengeStatus @default(OPEN)
+  deadline          DateTime?
+  maxSubmissions    Int?     // null = unlimited
+  
+  // Stats
+  viewCount         Int      @default(0)
+  submissionCount   Int      @default(0)
+  
+  // Relations
+  submissions       ChallengeSubmission[]
+  responses         ChallengeResponse[]
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@index([creatorId])
+  @@index([category])
+  @@index([difficulty])
+  @@index([status])
+  @@index([roleType])
+  @@map("challenges")
+}
+
+// Challenge Response - When a company responds to a "Challenge Me" request
+model ChallengeResponse {
+  id                String   @id @default(cuid())
+  
+  // Links to request and optionally to a challenge
+  requestId         String
+  request           ChallengeRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  challengeId       String?
+  challenge         Challenge? @relation(fields: [challengeId], references: [id], onDelete: SetNull)
+  
+  // Responder (company/recruiter)
+  responderId       String
+  responder         User     @relation(fields: [responderId], references: [id], onDelete: Cascade)
+  
+  // Response Details
+  message           String   @db.Text
+  companyName       String?
+  proposedReward    String?
+  deadline          DateTime?
+  
+  status            ResponseStatus @default(PENDING)
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@index([requestId])
+  @@index([responderId])
+  @@index([status])
+  @@map("challenge_responses")
+}
+
+// Challenge Submission - Solutions submitted by candidates
+model ChallengeSubmission {
+  id                String   @id @default(cuid())
+  challengeId       String
+  challenge         Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  submitterId       String
+  submitter         User     @relation(fields: [submitterId], references: [id], onDelete: Cascade)
+  
+  // Submission can be linked to a newsletter post
+  postId            String?  @unique
+  post              Post?    @relation(fields: [postId], references: [id], onDelete: SetNull)
+  
+  // Submission Content (if not linked to post)
+  title             String?
+  content           String?  @db.Text
+  externalUrl       String?  // link to external content
+  
+  // Submission Details
+  summary           String?  @db.Text // Brief explanation of approach
+  
+  // Review
+  status            SubmissionStatus @default(PENDING)
+  reviewerNotes     String?  @db.Text
+  rating            Int?     // 1-5 stars
+  feedback          String?  @db.Text // Public feedback from reviewer
+  
+  // Metrics
+  viewCount         Int      @default(0)
+  likeCount         Int      @default(0)
+  
+  // Winner/Recognition
+  isWinner          Boolean  @default(false)
+  awardType         String?  // e.g., "First Place", "Honorable Mention"
+  
+  submittedAt       DateTime @default(now())
+  reviewedAt        DateTime?
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@unique([challengeId, submitterId])
+  @@index([challengeId])
+  @@index([submitterId])
+  @@index([status])
+  @@map("challenge_submissions")
+}
+
+// Enums for Challenge Marketplace
+enum SkillLevel {
+  ENTRY
+  MID
+  SENIOR
+  LEAD
+  EXECUTIVE
+}
+
+enum ChallengeCategory {
+  SOFTWARE_ENGINEERING
+  PRODUCT_MANAGEMENT
+  MARKETING
+  DESIGN
+  DATA_SCIENCE
+  SALES
+  OPERATIONS
+  FINANCE
+  CONTENT
+  OTHER
+}
+
+enum ChallengeDifficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+}
+
+enum ChallengeStatus {
+  DRAFT
+  OPEN
+  IN_PROGRESS
+  REVIEWING
+  COMPLETED
+  CLOSED
+  CANCELLED
+}
+
+enum RewardType {
+  INTERVIEW
+  CASH
+  FREELANCE
+  INTERNSHIP
+  JOB_OFFER
+  CERTIFICATE
+  EXPOSURE
+}
+
+// ========================================================
+// SPRINT 19: Contextual Cards
+// ========================================================
+
+model ContextualCard {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        CardType
+  title       String
+  description String?
+  ctaLabel    String    // e.g. "Book Session", "View Project", "Hire Me"
+  ctaUrl      String    // External link or internal route
+  price       String?   // e.g. "₹2,000/hr" — display string
+  isActive    Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  clickCount  Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("contextual_cards")
+}
+
+enum CardType {
+  MENTORSHIP
+  PROJECT
+  OPEN_TO_WORK
+  PRODUCT
+  COMMUNITY
+  CUSTOM
+}
+
+// ========================================================
+// SPRINT 20: Quick Read — PostSummary
+// ========================================================
+
+model PostSummary {
+  id              String    @id @default(cuid())
+  postId          String    @unique
+  post            Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  summary         String    // Max ~100 words AI-generated
+  keyPoints       String[]  // 3-5 bullet points
+  readTimeSeconds Int       // Estimated skim time
+  autoTags        String[]  // AI topic classification
+  generatedAt     DateTime  @default(now())
+  regeneratedAt   DateTime?
+  isOverridden    Boolean   @default(false)
+  overrideSummary String?
+  overrideAt      DateTime?
+
+  @@map("post_summaries")
+}
+
+enum TopicTag {
+  TECHNOLOGY
+  STARTUP
+  FINANCE
+  MARKETING
+  DESIGN
+  CAREER
+  PRODUCTIVITY
+  HEALTH
+  SCIENCE
+  POLITICS
+  CULTURE
+  BUSINESS
+  AI_ML
+  WEB3
+  LEADERSHIP
+  OTHER
+}
+
+// ========================================================
+// SPRINT 22: Social Cross-Posting
+// ========================================================
+
+model SocialConnection {
+  id             String          @id @default(cuid())
+  userId         String
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  platform       SocialPlatform
+  accessToken    String          // AES-256 encrypted
+  refreshToken   String?         // AES-256 encrypted
+  tokenExpiry    DateTime?
+  profileId      String          // LinkedIn URN: urn:li:person:xxxx
+  profileName    String
+  profilePicture String?
+  isActive       Boolean         @default(true)
+  connectedAt    DateTime        @default(now())
+  lastUsedAt     DateTime?
+
+  @@unique([userId, platform])
+  @@map("social_connections")
+}
+
+model SocialPost {
+  id                 String           @id @default(cuid())
+  postId             String
+  post               Post             @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId             String
+  user               User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  platform           SocialPlatform
+  reformattedContent String           @db.Text
+  status             SocialPostStatus @default(PENDING)
+  scheduledFor       DateTime?
+  postedAt           DateTime?
+  externalId         String?          // LinkedIn post URN
+  errorMessage       String?
+  metrics            Json?            // { likes, comments, shares, impressions }
+  metricsUpdatedAt   DateTime?
+  createdAt          DateTime         @default(now())
+
+  @@index([postId])
+  @@index([userId])
+  @@map("social_posts")
+}
+
+enum SocialPlatform {
+  LINKEDIN
+}
+
+enum SocialPostStatus {
+  PENDING
+  SCHEDULED
+  PUBLISHING
+  PUBLISHED
+  FAILED
+  CANCELLED
+}
+
+// ========================================================
+// SPRINT 23: Content Curator Agent + BYOK
+// ========================================================
+
+model UserAIProvider {
+  id           String     @id @default(cuid())
+  userId       String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider     AIProviderType
+  apiKey       String     // AES-256 encrypted
+  model        String     // e.g. "gpt-4o", "claude-3-7-sonnet"
+  isActive     Boolean    @default(true)
+  lastTestedAt DateTime?
+  lastTestOk   Boolean?
+  createdAt    DateTime   @default(now())
+
+  @@unique([userId, provider])
+  @@map("user_ai_providers")
+}
+
+// SPRINT 05: Creator Analytics — Subscriber Snapshots
+model SubscriberSnapshot {
+  id              String   @id @default(cuid())
+  publicationId   String
+  date            DateTime @db.Date
+  activeCount     Int      @default(0)
+  totalCount      Int      @default(0)
+  newToday        Int      @default(0)
+  churnedToday    Int      @default(0)
+
+  publication     Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+
+  createdAt       DateTime @default(now())
+
+  @@unique([publicationId, date])
+  @@index([publicationId])
+  @@map("subscriber_snapshots")
+}
+
+model StyleProfile {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name           String   // e.g. "Professional", "Casual Friday"
+  toneKeywords   String[] // e.g. ["analytical", "data-driven"]
+  avoidPhrases   String[] // e.g. ["game-changer", "leverage"]
+  writingSample  String?  @db.Text
+  examplePostIds String[]
+  isDefault      Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  @@index([userId])
+  @@map("style_profiles")
+}
+
+enum AIProviderType {
+  OPENAI
+  ANTHROPIC
+  GOOGLE_GEMINI
+  AZURE_OPENAI
+  OTHER
+}
+
+enum SubmissionStatus {
+  PENDING
+  UNDER_REVIEW
+  SHORTLISTED
+  ACCEPTED
+  REJECTED
+  WINNER
+}
+
+enum ResponseStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  EXPIRED
+}
+
+// Payout Method - Payment methods for receiving earnings
+model PayoutMethod {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  type            String   // "stripe", "bank_transfer", "razorpay", "upi"
+  isPrimary       Boolean  @default(false)
+  isVerified      Boolean  @default(false)
+  
+  // Stripe fields (Global)
+  stripeAccountId String?
+  stripeConnected Boolean  @default(false)
+  
+  // Bank Transfer fields
+  bankName        String?
+  accountNumber   String?
+  accountHolderName String?
+  ifscCode        String?  // India
+  swiftCode       String?  // International
+  branchName      String?
+  
+  // UPI (India)
+  upiId           String?
+  
+  // Razorpay (India)
+  razorpayAccountId String?
+  razorpayConnected Boolean @default(false)
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@index([userId])
+  @@map("payout_methods")
+}
+
+// Payout Transaction - Transaction history for earnings
+model PayoutTransaction {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  payoutMethodId  String?
+  
+  amount          Int      // in paise/cents
+  currency        String   @default("INR")
+  status          PayoutStatus @default(PENDING)
+  type            String   // "session_payment", "program_payment", "withdrawal"
+  description     String?
+  
+  // Reference
+  referenceId     String?  // Session ID or Program ID
+  
+  processedAt     DateTime?
+  createdAt       DateTime @default(now())
+  
+  @@index([userId])
+  @@index([status])
+  @@map("payout_transactions")
+}
+
+enum PayoutStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+// Sprint 10: Webhook idempotency — prevents double-processing of Stripe/Razorpay events
+model WebhookEvent {
+  id              String   @id @default(cuid())
+  provider        String   // "stripe" or "razorpay"
+  externalEventId String   @unique // stripe event.id or razorpay event.id
+  type            String   // e.g. "checkout.session.completed"
+  payload         Json?    // raw event payload for debugging
+  error           String?  // error message if processing failed
+  processedAt     DateTime @default(now())
+  createdAt       DateTime @default(now())
+
+  @@index([provider])
+  @@index([type])
+  @@map("webhook_events")
+}
+
+// ==================== SPONSORSHIP MODELS ====================
+
+enum SponsorshipStatus {
+  AVAILABLE
+  PENDING
+  CONFIRMED
+  DELIVERED
+  CANCELLED
+}
+
+// A time slot that a creator opens up for sponsorship
+model SponsorshipSlot {
+  id            String            @id @default(cuid())
+  publicationId String
+  slotDate      DateTime
+  price         Decimal           @db.Decimal(10, 2)
+  description   String?           @db.Text
+  status        SponsorshipStatus @default(AVAILABLE)
+
+  publication   Publication       @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  sponsorship   Sponsorship?
+
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([publicationId])
+  @@index([slotDate])
+  @@map("sponsorship_slots")
+}
+
+// A confirmed or pending sponsorship for a slot
+model Sponsorship {
+  id            String            @id @default(cuid())
+  slotId        String            @unique
+  sponsorName   String
+  sponsorEmail  String
+  adCopy        String            @db.Text
+  adUrl         String?
+  status        SponsorshipStatus @default(PENDING)
+  price         Decimal           @db.Decimal(10, 2)
+  paidAt        DateTime?
+
+  slot          SponsorshipSlot   @relation(fields: [slotId], references: [id], onDelete: Cascade)
+
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([sponsorEmail])
+  @@map("sponsorships")
+}
+
+// ==================== SPRINT 06: AUDIENCE GROWTH TOOLS ====================
+
+model ReferralCode {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  publicationId String
+  userId        String
+  totalClicks   Int      @default(0)
+  totalSignups  Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  publication   Publication  @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  referrals     Referral[]
+
+  @@index([publicationId])
+  @@index([userId])
+  @@map("referral_codes")
+}
+
+model Referral {
+  id             String       @id @default(cuid())
+  referralCodeId String
+  referredEmail  String
+  subscriberId   String?      @unique
+  convertedAt    DateTime?
+  createdAt      DateTime     @default(now())
+
+  referralCode   ReferralCode @relation(fields: [referralCodeId], references: [id], onDelete: Cascade)
+  subscriber     Subscriber?  @relation(fields: [subscriberId], references: [id])
+
+  @@index([referralCodeId])
+  @@map("referrals")
+}
+
+model DripSequence {
+  id            String   @id @default(cuid())
+  publicationId String
+  name          String
+  isActive      Boolean  @default(false)
+  triggerOn     String   @default("subscribe")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  publication   Publication    @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  steps         DripStep[]
+  enrollments   DripEnrollment[]
+
+  @@index([publicationId])
+  @@map("drip_sequences")
+}
+
+model DripStep {
+  id          String   @id @default(cuid())
+  sequenceId  String
+  stepNumber  Int
+  delayDays   Int      @default(0)
+  subject     String
+  htmlContent String   @db.Text
+
+  sequence    DripSequence @relation(fields: [sequenceId], references: [id], onDelete: Cascade)
+
+  @@index([sequenceId])
+  @@map("drip_steps")
+}
+
+model DripEnrollment {
+  id           String       @id @default(cuid())
+  subscriberId String
+  sequenceId   String
+  currentStep  Int          @default(0)
+  enrolledAt   DateTime     @default(now())
+  completedAt  DateTime?
+
+  subscriber   Subscriber   @relation(fields: [subscriberId], references: [id], onDelete: Cascade)
+  sequence     DripSequence @relation(fields: [sequenceId], references: [id], onDelete: Cascade)
+
+  @@unique([subscriberId, sequenceId])
+  @@index([subscriberId])
+  @@index([sequenceId])
+  @@map("drip_enrollments")
+}
+
+// ==================== SPRINT 08: READER EXPERIENCE ====================
+
+enum NotificationType {
+  NEW_POST        // publication you follow published a post
+  NEW_SUBSCRIBER  // someone subscribed to your publication
+  NEW_COMMENT     // someone commented on your post
+  NEW_LIKE        // someone liked your post
+  NEW_REPLY       // someone replied to your comment
+  PAYMENT_SUCCESS // paid subscription confirmed
+  SYSTEM          // general platform notification
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  type      NotificationType
+  title     String
+  body      String
+  read      Boolean          @default(false)
+  readAt    DateTime?
+  // Optional deep-link data
+  postId    String?
+  actorId   String?          // user who triggered the notification
+
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([userId, read])
+  @@map("notifications")
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  userId    String
+  postId    String
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, postId])
+  @@index([userId])
+  @@index([postId])
+  @@map("bookmarks")
+}
+
+model ReadingStreak {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  currentStreak   Int      @default(0)
+  longestStreak   Int      @default(0)
+  lastReadDate    DateTime?
+  streakStartDate DateTime?
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("reading_streaks")
+}
+
+enum FeedbackType {
+  NPS
+  BUG
+  FEATURE
+}
+
+model Feedback {
+  id        String       @id @default(cuid())
+  userId    String
+  type      FeedbackType
+  score     Int?
+  body      String       @db.Text
+  page      String
+  createdAt DateTime     @default(now())
+
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([type])
+  @@index([createdAt])
+  @@map("feedback")
+}
+

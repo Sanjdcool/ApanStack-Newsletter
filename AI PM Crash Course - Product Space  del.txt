@@ -1,0 +1,870 @@
+JD
+
+AI figma PM role
+Figma is growing our team of passionate creatives and builders on a mission to make design accessible to all. Figma’s platform helps teams bring ideas to life—whether you're brainstorming, creating a prototype, translating designs into code, or iterating with AI. From idea to product, Figma empowers teams to streamline workflows, move faster, and work together in real time from anywhere in the world. If you're excited to shape the future of design and collaboration, join us!
+
+We’re looking for an experienced Product Manager to help lead AI research and product development efforts. In this role, you’ll be focused on the AI experiences inside and outside of Figma. Your work will help raise the ceiling of what’s possible for designers and lower the floor of who can design using AI. You’ll collaborate closely with a cutting edge AI Research team, developing new models to enable step change experiences. You’ll also be working with Product and Design teams to envision how interacting with these models will look and feel inside the product.
+
+This is a full time role that can be held from one of our US hubs or remotely in the United States.
+
+What you’ll do at Figma:
+
+? Build and maintain a strong understanding of AI technology in the design space - its constraints, strengths and weaknesses in a fast evolving environment
+? Understand workflows and use cases for Designers inside of Figma
+? Define a vision and roadmap for AI driven user experiences, motivating model research and guiding product development with clear requirements
+? Partner with a wide range of cross-functional partners across Product, Design, Engineering, Research and Data Science to prioritize model improvements across a range of features
+? Partner with Engineering to set strategy and priorities for teams and projects
+
+We'd love to hear from you if you have:
+
+? 3+ years of product management experience
+? Proven track record shipping and iterating on AI features that drive impact
+? Experience working in a fast-paced, scrappy environment
+
+While not required, it’s an added plus if you also have:
+
+? Experience with AI model training, evaluation and iteration
+? Ability to communicate clearly at different altitudes, including driving alignment with senior stakeholders
+? An affinity for the fast-paced, changing environment of a start-up, a sense of humor and get-it-done personality
+? Experience scaling AI solutions across multiple internal teams through frameworks and best practices
+? Partnering with academic institutes and other research organizations
+
+At Figma, one of our values is Grow as you go. We believe in hiring smart, curious people who are excited to learn and develop their skills. If you’re excited about this role but your past experience doesn’t align perfectly with the points outlined in the job description, we encourage you to apply anyways. You may be just the right candidate for this or other roles.
+
+Pay Transparency Disclosure
+
+If based in Figma’s San Francisco or New York hub offices, this role has the annual base salary range stated below.
+
+Job level and actual compensation will be decided based on factors including, but not limited to, individual qualifications objectively assessed during the interview process (including skills and prior relevant experience, potential impact, and scope of role), market demands, and specific work location. The listed range is a guideline, and the range for this role may be modified. For roles that are available to be filled remotely, the pay range is localized according to employee work location by a factor of between 80% and 100% of range. Please discuss your specific work location with your recruiter for more information.
+
+Figma offers equity to employees, as well a competitive package of additional benefits, including health, dental & vision, retirement with company contribution, parental leave & reproductive or family planning support, mental health & wellness benefits, generous PTO, company recharge days, a learning & development stipend, a work from home stipend, and cell phone reimbursement. Figma also offers sales incentive pay for most sales roles and an annual bonus plan for eligible non-sales roles. Figma’s compensation and benefits are subject to change and may be modified in the future.
+
+Annual Base Salary Range (SF/NY Hub):
+
+$164,000—$294,000 USD
+
+At Figma we celebrate and support our differences. We know employing a team rich in diverse thoughts, experiences, and opinions allows our employees, our product and our community to flourish. Figma is an equal opportunity workplace - we are dedicated to equal employment opportunities regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender identity/expression, veteran status, or any other characteristic protected by law. We also consider qualified applicants regardless of criminal histories, consistent with legal requirements.
+
+We will work to ensure individuals with disabilities are provided reasonable accommodation to apply for a role, participate in the interview process, perform essential job functions, and receive other benefits and privileges of employment. If you require accommodation, please reach out to accommodations-ext@figma.com. These modifications enable an individual with a disability to have an equal opportunity not only to get a job, but successfully perform their job tasks to the same extent as people without disabilities.
+
+Examples of accommodations include but are not limited to:
+
+? Holding interviews in an accessible location
+? Enabling closed captioning on video conferencing
+? Ensuring all written communication be compatible with screen readers
+? Changing the mode or format of interviews
+
+To ensure the integrity of our hiring process and facilitate a more personal connection, we require all candidates keep their cameras on during video interviews. Additionally, if hired you will be required to attend in person onboarding.
+
+By applying for this job, the candidate acknowledges and agrees that any personal data contained in their application or supporting materials will be processed in accordance with Figma's Candidate Privacy Notice.
+JP Morgan AI PM
+Figma is growing our team of passionate creatives and builders on a mission to make design accessible to all. Figma’s platform helps teams bring ideas to life—whether you're brainstorming, creating a prototype, translating designs into code, or iterating with AI. From idea to product, Figma empowers teams to streamline workflows, move faster, and work together in real time from anywhere in the world. If you're excited to shape the future of design and collaboration, join us!
+
+We’re looking for an experienced Product Manager to help lead AI research and product development efforts. In this role, you’ll be focused on the AI experiences inside and outside of Figma. Your work will help raise the ceiling of what’s possible for designers and lower the floor of who can design using AI. You’ll collaborate closely with a cutting edge AI Research team, developing new models to enable step change experiences. You’ll also be working with Product and Design teams to envision how interacting with these models will look and feel inside the product.
+
+This is a full time role that can be held from one of our US hubs or remotely in the United States.
+
+What you’ll do at Figma:
+
+? Build and maintain a strong understanding of AI technology in the design space - its constraints, strengths and weaknesses in a fast evolving environment
+? Understand workflows and use cases for Designers inside of Figma
+? Define a vision and roadmap for AI driven user experiences, motivating model research and guiding product development with clear requirements
+? Partner with a wide range of cross-functional partners across Product, Design, Engineering, Research and Data Science to prioritize model improvements across a range of features
+? Partner with Engineering to set strategy and priorities for teams and projects
+
+We'd love to hear from you if you have:
+
+? 3+ years of product management experience
+? Proven track record shipping and iterating on AI features that drive impact
+? Experience working in a fast-paced, scrappy environment
+
+While not required, it’s an added plus if you also have:
+
+? Experience with AI model training, evaluation and iteration
+? Ability to communicate clearly at different altitudes, including driving alignment with senior stakeholders
+? An affinity for the fast-paced, changing environment of a start-up, a sense of humor and get-it-done personality
+? Experience scaling AI solutions across multiple internal teams through frameworks and best practices
+? Partnering with academic institutes and other research organizations
+
+At Figma, one of our values is Grow as you go. We believe in hiring smart, curious people who are excited to learn and develop their skills. If you’re excited about this role but your past experience doesn’t align perfectly with the points outlined in the job description, we encourage you to apply anyways. You may be just the right candidate for this or other roles.
+
+Pay Transparency Disclosure
+
+If based in Figma’s San Francisco or New York hub offices, this role has the annual base salary range stated below.
+
+Job level and actual compensation will be decided based on factors including, but not limited to, individual qualifications objectively assessed during the interview process (including skills and prior relevant experience, potential impact, and scope of role), market demands, and specific work location. The listed range is a guideline, and the range for this role may be modified. For roles that are available to be filled remotely, the pay range is localized according to employee work location by a factor of between 80% and 100% of range. Please discuss your specific work location with your recruiter for more information.
+
+Figma offers equity to employees, as well a competitive package of additional benefits, including health, dental & vision, retirement with company contribution, parental leave & reproductive or family planning support, mental health & wellness benefits, generous PTO, company recharge days, a learning & development stipend, a work from home stipend, and cell phone reimbursement. Figma also offers sales incentive pay for most sales roles and an annual bonus plan for eligible non-sales roles. Figma’s compensation and benefits are subject to change and may be modified in the future.
+
+Annual Base Salary Range (SF/NY Hub):
+
+$164,000—$294,000 USD
+
+At Figma we celebrate and support our differences. We know employing a team rich in diverse thoughts, experiences, and opinions allows our employees, our product and our community to flourish. Figma is an equal opportunity workplace - we are dedicated to equal employment opportunities regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender identity/expression, veteran status, or any other characteristic protected by law. We also consider qualified applicants regardless of criminal histories, consistent with legal requirements.
+
+We will work to ensure individuals with disabilities are provided reasonable accommodation to apply for a role, participate in the interview process, perform essential job functions, and receive other benefits and privileges of employment. If you require accommodation, please reach out to accommodations-ext@figma.com. These modifications enable an individual with a disability to have an equal opportunity not only to get a job, but successfully perform their job tasks to the same extent as people without disabilities.
+
+Examples of accommodations include but are not limited to:
+
+? Holding interviews in an accessible location
+? Enabling closed captioning on video conferencing
+? Ensuring all written communication be compatible with screen readers
+? Changing the mode or format of interviews
+
+To ensure the integrity of our hiring process and facilitate a more personal connection, we require all candidates keep their cameras on during video interviews. Additionally, if hired you will be required to attend in person onboarding.
+
+By applying for this job, the candidate acknowledges and agrees that any personal data contained in their application or supporting materials will be processed in accordance with Figma's Candidate Privacy Notice.
+Saleforce AI PM Research
+Figma is growing our team of passionate creatives and builders on a mission to make design accessible to all. Figma’s platform helps teams bring ideas to life—whether you're brainstorming, creating a prototype, translating designs into code, or iterating with AI. From idea to product, Figma empowers teams to streamline workflows, move faster, and work together in real time from anywhere in the world. If you're excited to shape the future of design and collaboration, join us!
+
+We’re looking for an experienced Product Manager to help lead AI research and product development efforts. In this role, you’ll be focused on the AI experiences inside and outside of Figma. Your work will help raise the ceiling of what’s possible for designers and lower the floor of who can design using AI. You’ll collaborate closely with a cutting edge AI Research team, developing new models to enable step change experiences. You’ll also be working with Product and Design teams to envision how interacting with these models will look and feel inside the product.
+
+This is a full time role that can be held from one of our US hubs or remotely in the United States.
+
+What you’ll do at Figma:
+
+? Build and maintain a strong understanding of AI technology in the design space - its constraints, strengths and weaknesses in a fast evolving environment
+? Understand workflows and use cases for Designers inside of Figma
+? Define a vision and roadmap for AI driven user experiences, motivating model research and guiding product development with clear requirements
+? Partner with a wide range of cross-functional partners across Product, Design, Engineering, Research and Data Science to prioritize model improvements across a range of features
+? Partner with Engineering to set strategy and priorities for teams and projects
+
+We'd love to hear from you if you have:
+
+? 3+ years of product management experience
+? Proven track record shipping and iterating on AI features that drive impact
+? Experience working in a fast-paced, scrappy environment
+
+While not required, it’s an added plus if you also have:
+
+? Experience with AI model training, evaluation and iteration
+? Ability to communicate clearly at different altitudes, including driving alignment with senior stakeholders
+? An affinity for the fast-paced, changing environment of a start-up, a sense of humor and get-it-done personality
+? Experience scaling AI solutions across multiple internal teams through frameworks and best practices
+? Partnering with academic institutes and other research organizations
+
+At Figma, one of our values is Grow as you go. We believe in hiring smart, curious people who are excited to learn and develop their skills. If you’re excited about this role but your past experience doesn’t align perfectly with the points outlined in the job description, we encourage you to apply anyways. You may be just the right candidate for this or other roles.
+
+Pay Transparency Disclosure
+
+If based in Figma’s San Francisco or New York hub offices, this role has the annual base salary range stated below.
+
+Job level and actual compensation will be decided based on factors including, but not limited to, individual qualifications objectively assessed during the interview process (including skills and prior relevant experience, potential impact, and scope of role), market demands, and specific work location. The listed range is a guideline, and the range for this role may be modified. For roles that are available to be filled remotely, the pay range is localized according to employee work location by a factor of between 80% and 100% of range. Please discuss your specific work location with your recruiter for more information.
+
+Figma offers equity to employees, as well a competitive package of additional benefits, including health, dental & vision, retirement with company contribution, parental leave & reproductive or family planning support, mental health & wellness benefits, generous PTO, company recharge days, a learning & development stipend, a work from home stipend, and cell phone reimbursement. Figma also offers sales incentive pay for most sales roles and an annual bonus plan for eligible non-sales roles. Figma’s compensation and benefits are subject to change and may be modified in the future.
+
+Annual Base Salary Range (SF/NY Hub):
+
+$164,000—$294,000 USD
+
+At Figma we celebrate and support our differences. We know employing a team rich in diverse thoughts, experiences, and opinions allows our employees, our product and our community to flourish. Figma is an equal opportunity workplace - we are dedicated to equal employment opportunities regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender identity/expression, veteran status, or any other characteristic protected by law. We also consider qualified applicants regardless of criminal histories, consistent with legal requirements.
+
+We will work to ensure individuals with disabilities are provided reasonable accommodation to apply for a role, participate in the interview process, perform essential job functions, and receive other benefits and privileges of employment. If you require accommodation, please reach out to accommodations-ext@figma.com. These modifications enable an individual with a disability to have an equal opportunity not only to get a job, but successfully perform their job tasks to the same extent as people without disabilities.
+
+Examples of accommodations include but are not limited to:
+
+? Holding interviews in an accessible location
+? Enabling closed captioning on video conferencing
+? Ensuring all written communication be compatible with screen readers
+? Changing the mode or format of interviews
+
+To ensure the integrity of our hiring process and facilitate a more personal connection, we require all candidates keep their cameras on during video interviews. Additionally, if hired you will be required to attend in person onboarding.
+
+By applying for this job, the candidate acknowledges and agrees that any personal data contained in their application or supporting materials will be processed in accordance with Figma's Candidate Privacy Notice.
+Spotify Problem
+How to increase the number of listeners for vernacular content for Indian users for Spotify?
+
+Spotify - I am working as a product manager at Spotify. I want you to help me with solving the below problem - How to increase the number of listeners for vernacular content for Indian users for Spotify?
+
+I want you to give me seven prompts that can help me create
+1. Deep research - why this problem is worth solving on Perplexity Deep research
+2. Create user persona with all details - demographics, pains, needs, etc on ChatGPT
+3. Create detailed user journey diagram using AARRR output as a canva from claude
+4. End to end prompt for potential features and RICE priortization of top feature that I can use to implement this feature this would be run in ChatGPT
+5.  End to end prompt for Google Sticht screens, this should include multiple screen workflows
+6. Fully functional prototype of lovable prompt
+7. 6 month roadmap for implementing this work for engineering, marketing, operations, design and metrics using google gemini. It should have risk, mitigation steps and metrics to measure in detail to be run n Gemini
+
+Execute this action in an iterative manner and let me know after each step if you are confident if this problem is still worth solving for? Only proceed when there is confidence at the previous level before moving into the next prompt.
+Deep Research
+
+Prompt
+Role: You are a senior product & market researcher specializing in India’s digital media ecosystem.
+Objective: Conduct deep research to assess whether increasing vernacular (Indian regional language) content consumption on Spotify among Indian users is a high-impact and strategically sound problem to solve.
+Scope & Questions to Answer (with data, citations, and examples):
+1. Market & User Behavior
+
+? Current penetration of music streaming in India by language (Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Punjabi, Bhojpuri, etc.)
+
+? Differences in listening behavior between English/Hindi vs regional-language users
+
+? Passive vs active discovery patterns for vernacular content
+
+2. User Needs & Frictions
+
+? Why users consume vernacular content (culture, nostalgia, religion, local identity, mood, social context)
+
+? Key frictions preventing higher vernacular listening on Spotify (discovery, language UI, relevance, recommendations, habit loops)
+
+? Qualitative insights from creator or listener interviews, if available
+
+3. Competitive Landscape
+
+? How YouTube, Gaana, JioSaavn, Wynk, ShareChat, Moj approach vernacular audio
+
+? What they do better or worse than Spotify for regional users
+
+? Any proven growth levers used successfully in vernacular markets
+
+4. Business & Strategic Value for Spotify
+
+? Impact of vernacular adoption on retention, time spent, MAU growth, ad inventory, and creator ecosystem
+
+? Long-term strategic moat potential (personalization, creator supply, regional dominance)
+
+? Risks or reasons not to prioritize this problem
+
+5. Conclusion
+
+? Clear recommendation: Is this problem worth solving now?
+
+? Who benefits most (new users, retained users, creators, advertisers)?
+
+? What signals would justify moving forward into solution design?
+
+Output format:
+? Structured sections
+
+? Bullet points with data-backed insights
+
+? Explicit “Why this matters” callouts
+
+? Clear Yes / No / Conditional recommendation at the end
+
+Response
+Role: You are a senior product manager and UX researcher at Spotify India, specializing in user behavior in Tier 2 and Tier 3 markets.
+Objective: Create detailed, realistic user personas for Indian users who primarily consume vernacular (regional language) audio content or have high potential to do so on Spotify. These personas will directly inform product, discovery, and growth decisions.
+Context to assume:
+? India market
+
+? Spotify is competing with YouTube, JioSaavn, Gaana, and offline habits
+
+? ARPU is low; retention and daily listening time matter more than immediate monetization
+
+Create 3 personas with the following structure for each:
+1. Persona Snapshot
+? Name (fictional but realistic)
+
+? Age range
+
+? City tier (Tier 1 / 2 / 3 / Rural)
+
+? Primary language(s)
+
+? Occupation / daily routine
+
+? Tech comfort level
+
+2. Listening Context & Behavior
+? When and where they listen to audio (commute, work, chores, social, religious, etc.)
+
+? What vernacular content they prefer (music genres, podcasts, bhajans, folk, film songs, local creators, etc.)
+
+? How they currently discover content (search, YouTube, WhatsApp, friends, autoplay, radio, reels)
+
+3. Goals & Jobs-to-be-Done
+? Functional jobs (e.g., entertainment, background audio, learning, mood regulation)
+
+? Emotional jobs (identity, nostalgia, comfort, belonging, pride in language/culture)
+
+? Social jobs (sharing, community, local relevance)
+
+4. Pain Points & Frictions (Spotify-Specific)
+? Why Spotify doesn’t fully serve them today
+
+? Issues with discovery, language, recommendations, UI, onboarding, or habit formation
+
+? Reasons they fall back to YouTube or other apps
+
+5. Triggers & Retention Signals
+? What could trigger them to try vernacular content on Spotify
+
+? What would make them come back daily or weekly
+
+? What would convince them Spotify “gets them”
+
+6. Monetization Sensitivity
+? Likelihood of premium conversion
+
+? What value would justify paying (downloads, ads, offline, exclusives, family plans, telco bundles)
+
+Constraints:
+? Keep personas grounded in realistic Indian behavior
+
+? Avoid generic personas like “urban youth who likes music”
+
+? Highlight differences between personas clearly
+
+Final Output:
+? 3 fully fleshed personas
+
+? A short comparison table summarizing key differences
+
+? A concluding section:
+ “Which persona should Spotify prioritize first — and why?”
+
+Persona Clause
+Role: You are a senior product manager and UX researcher at Spotify India, specializing in user behavior in Tier 2 and Tier 3 markets.
+Objective: Create detailed, realistic user personas for Indian users who primarily consume vernacular (regional language) audio content or have high potential to do so on Spotify. These personas will directly inform product, discovery, and growth decisions.
+Context to assume:
+? India market
+
+? Spotify is competing with YouTube, JioSaavn, Gaana, and offline habits
+
+? ARPU is low; retention and daily listening time matter more than immediate monetization
+
+Create 3 personas with the following structure for each:
+1. Persona Snapshot
+? Name (fictional but realistic)
+
+? Age range
+
+? City tier (Tier 1 / 2 / 3 / Rural)
+
+? Primary language(s)
+
+? Occupation / daily routine
+
+? Tech comfort level
+
+2. Listening Context & Behavior
+? When and where they listen to audio (commute, work, chores, social, religious, etc.)
+
+? What vernacular content they prefer (music genres, podcasts, bhajans, folk, film songs, local creators, etc.)
+
+? How they currently discover content (search, YouTube, WhatsApp, friends, autoplay, radio, reels)
+
+3. Goals & Jobs-to-be-Done
+? Functional jobs (e.g., entertainment, background audio, learning, mood regulation)
+
+? Emotional jobs (identity, nostalgia, comfort, belonging, pride in language/culture)
+
+? Social jobs (sharing, community, local relevance)
+
+4. Pain Points & Frictions (Spotify-Specific)
+? Why Spotify doesn’t fully serve them today
+
+? Issues with discovery, language, recommendations, UI, onboarding, or habit formation
+
+? Reasons they fall back to YouTube or other apps
+
+5. Triggers & Retention Signals
+? What could trigger them to try vernacular content on Spotify
+
+? What would make them come back daily or weekly
+
+? What would convince them Spotify “gets them”
+
+6. Monetization Sensitivity
+? Likelihood of premium conversion
+
+? What value would justify paying (downloads, ads, offline, exclusives, family plans, telco bundles)
+
+Constraints:
+? Keep personas grounded in realistic Indian behavior
+
+? Avoid generic personas like “urban youth who likes music”
+
+? Highlight differences between personas clearly
+
+Final Output:
+? 3 fully fleshed personas
+
+? A short comparison table summarizing key differences
+
+? A concluding section:
+ “Which persona should Spotify prioritize first — and why?”
+
+Response Persona
+
+User Journey
+Role: You are a senior product designer and product manager working on Spotify India.
+Objective: Create a detailed end-to-end user journey for Indian vernacular-language listeners using the AARRR framework (Acquisition, Activation, Retention, Referral, Revenue). The output should be structured so it can be directly converted into a Canva journey map diagram.
+Primary Persona to Anchor On:
+? Ramesh Yadav — Tier 3, Bhojpuri/Hindi speaker, passive background listener
+
+Secondary References:
+? Meena Iyer — intentional devotional listener
+
+? Arjun Patil — young vernacular explorer
+
+
+Instructions
+For each AARRR stage, generate the following in table-friendly format:
+1. User Goal
+? What the user is trying to achieve at this stage
+
+2. User Actions
+? What the user actually does (app opens, taps, ignores, searches, switches apps)
+
+3. Emotional State
+? What the user feels (confident, confused, passive, delighted, bored)
+
+4. Key Frictions / Drop-Off Points
+? Where users abandon Spotify or disengage
+
+5. Opportunities & Product Levers
+? Spotify-specific opportunities to improve the experience
+
+6. Success Metrics (per stage)
+? Metrics that indicate success (not vanity metrics)
+
+
+AARRR-Specific Guidance
+Acquisition
+? Include channels like app install, telco bundles, word-of-mouth, pre-installs
+
+? Highlight vernacular-specific acquisition gaps
+
+Activation
+? First session and first “aha” moment
+
+? Language choice, onboarding, first playlist/play
+
+Retention
+? Daily/weekly listening loops
+
+? Habit formation for passive and devotional listeners
+
+Referral
+? Organic sharing behavior in India (WhatsApp, family, social proof)
+
+? What makes vernacular content share-worthy
+
+Revenue
+? Free-to-paid triggers
+
+? Realistic monetization paths for low-ARPU users
+
+
+Final Outputs Required
+1. AARRR Journey Table
+? One row per AARRR stage
+
+? Columns matching the 6 sections above
+
+2. Canva Diagram Blueprint
+? Section-by-section instructions for a Canva journey map
+
+? What each swimlane represents (User actions, Emotions, Spotify touchpoints, Metrics)
+
+? Suggested icons, labels, and color-coding for clarity
+
+3. Insight Summary
+? Top 3 leverage points across the journey
+
+? Which stage has the highest ROI for product investment
+
+? How this journey differs for Meena and Arjun (briefly)
+
+Constraints:
+? Keep the journey realistic for Indian Tier 2/3 users
+
+? Avoid generic SaaS journeys
+
+? Optimize for clarity and visual mapping, not prose
+
+
+UJ Response
+
+https://claude.ai/public/artifacts/c8e7dc42-117c-41a2-81cd-d66fa2570c31 
+Solutions
+Role: You are a Principal Product Manager at Spotify India responsible for increasing vernacular content consumption and retention among Indian users.
+Objective: Propose potential product features to increase vernacular listening on Spotify India and prioritize them using the RICE framework.
+Context to assume:
+? Primary persona: Tier 2/3 vernacular-first users (passive background listeners)
+
+? Secondary personas: Intentional devotional listeners and young vernacular explorers
+
+? Spotify’s goal is retention and listening minutes, not short-term ARPU
+
+Inputs:
+? Key journey insights:
+
+? Discovery of vernacular content is the biggest bottleneck
+
+? Habit formation matters more than novelty
+
+? Autoplay and local relevance outperform search
+
+
+Step 1: Feature Ideation
+Generate 6–8 feature ideas, each with:
+? Feature name
+
+? Problem it solves
+
+? Primary persona impacted
+
+? Brief description of how it works
+
+Ensure features span across:
+? Discovery
+
+? Activation
+
+? Retention
+
+? Social / Referral
+
+
+Step 2: Shortlist Top 4 Features
+? Choose the 4 most promising features
+
+? Explain why others were deprioritized
+
+
+Step 3: RICE Prioritization
+For the shortlisted features, provide a RICE table with:
+? Reach (qualitative or directional)
+
+? Impact (Low / Medium / High with justification)
+
+? Confidence (0–100%)
+
+? Effort (relative engineering + design effort)
+
+? Final RICE score
+
+
+Step 4: Final Recommendation
+? Identify the #1 feature to build first
+
+? Explain why this is the best starting point
+
+? Call out assumptions and risks
+
+Constraints:
+? Features must feel native to Spotify
+
+? Avoid content-licensing-heavy solutions
+
+? Assume limited engineering bandwidth
+
+Sol. Response
+
+FeatureReachImpactConfidenceEffortRICE ScoreHyperlocal Vernacular RadioHighHigh80%Medium????Time-of-Day Vernacular PlaylistsHighMedium85%Low?????Vernacular Autoplay LockMediumHigh75%Low????District-Level Trending ChartsMediumMedium70%Medium???
+Wireframes
+Role: You are a senior product designer at Spotify designing mobile app screens for Indian Tier 2/3 users.
+Objective: Design end-to-end mobile app screens and workflows for a new Spotify feature called “Time-of-Day Vernacular Playlists”, optimized for passive, vernacular-first listeners in India.
+Design Principles to Follow:
+? Simple, low-cognitive-load UI
+
+? Large tap targets
+
+? Minimal text, strong hierarchy
+
+? Vernacular-first, not English-first
+
+? Feels native to Spotify’s current Android app design
+
+
+Feature Context
+Time-of-Day Vernacular Playlists automatically surface playlists based on:
+? Time of day (Morning, Afternoon, Evening, Night)
+
+? User’s preferred language(s)
+
+? Passive listening behavior (long sessions, few skips)
+
+Users can play with one tap and music continues seamlessly via autoplay.
+
+Screens & Workflows to Design
+1. Home Screen (Entry Point)
+? New horizontal section titled:
+ “Your Music for This Time” (localized in user language)
+
+? 2–3 large playlist cards (e.g., “Morning Bhojpuri Hits”, “Shop Time Songs”)
+
+? One primary CTA: Play Now
+
+? Secondary CTA: Change Language (icon-based, not text-heavy)
+
+
+2. Playlist Detail Screen
+? Playlist title in vernacular language
+
+? Subtitle explaining context subtly (e.g., “Perfect for long listening”)
+
+? Large Play button (sticky)
+
+? Simple song list with minimal metadata
+
+? No social clutter on first load
+
+
+3. Autoplay Continuation State
+? When playlist ends, autoplay continues in same language
+
+? Small banner:
+ “Playing more Bhojpuri songs”
+
+? Option to switch language (secondary, non-intrusive)
+
+
+4. Language Preference Nudge (Lightweight)
+? Appears after 2–3 long sessions
+
+? Modal with 2–3 language chips
+
+? Copy example:
+ “Want more songs like this?”
+
+? One-tap confirm, no settings deep-link
+
+
+5. Edge Case: Manual Override
+? User can tap “Explore Other Languages”
+
+? Leads to existing Spotify browse flow
+
+? Ensure this does not break autoplay loop
+
+
+States to Include
+? First-time user (no data)
+
+? Returning user (habit formed)
+
+? Poor network (offline-friendly hints)
+
+
+Deliverables Required
+? Low-fidelity but realistic mobile screens
+
+? Clear screen labels
+
+? Logical flow from Home ? Play ? Autoplay ? Retention nudge
+
+? Consistent spacing, typography, and Spotify visual language
+
+Constraints:
+? Do not redesign Spotify entirely
+
+? Avoid heavy personalization controls
+
+? Assume Android-first usage
+
+WF Response
+
+https://stitch.withgoogle.com/projects/9610566598814485969 
+Prototype
+Role: You are a senior mobile product designer building a realistic, clickable prototype for the Spotify Android app.
+Objective: Create a fully functional mobile prototype for a new Spotify feature called “Time-of-Day Vernacular Playlists” designed for Indian Tier 2/3 users who prefer vernacular audio and passive listening.
+Prototype Requirements:
+? Android mobile layout
+
+? Spotify visual language (dark theme, green accents, rounded cards)
+
+? Clickable navigation between screens
+
+? Simulated playback and autoplay behavior
+
+
+Core User Flow (Must Be Clickable)
+1. Home Screen
+? Add a new section at the top:
+ “Your Music for This Time”
+
+? Show 2 large playlist cards:
+
+? “Morning Bhojpuri Hits”
+
+? “Shop Time Bhojpuri Songs”
+
+? Each card has a Play button
+
+?? Clicking Play navigates to Now Playing / Playlist Playback
+
+2. Playlist Playback Screen
+? Large play/pause control
+
+? Playlist name in vernacular
+
+? Minimal metadata (avoid clutter)
+
+? Scrolling song list (optional)
+
+?? After last song, auto-navigate to Autoplay Continuation
+
+3. Autoplay Continuation State
+? Banner text:
+ “Playing more Bhojpuri songs for you”
+
+? Playback continues automatically
+
+? Subtle option: “Change language” (secondary CTA)
+
+?? Playback continues without user action
+
+4. Retention Nudge Modal
+? Trigger after 2–3 simulated long sessions
+
+? Modal copy:
+ “Want more music like this every day?”
+
+? Language chips (Bhojpuri, Hindi)
+
+? One-tap confirm
+
+?? Confirm closes modal and returns to playback
+
+5. Manual Explore Path
+? Small “Explore other languages” link
+
+? Navigates to existing Browse screen
+
+? Back navigation preserves autoplay state
+
+
+Prototype Behavior Rules
+? Autoplay should never stop abruptly
+
+? Vernacular preference should persist across screens
+
+? Navigation should feel simple and forgiving
+
+
+Deliverables
+? Clickable prototype covering all 5 screens
+
+? Clear hotspots and transitions
+
+? Realistic copy (vernacular placeholders allowed)
+
+? Designed for demo and usability testing
+
+Constraints:
+? Do not redesign Spotify globally
+
+? Avoid advanced settings or configuration
+
+? Optimize for first-time comprehension
+
+PT Response
+https://vernac-tune-player.lovable.app 
+Roadmap
+Role: You are a senior program manager at Spotify India coordinating product, engineering, design, marketing, and operations teams.
+Objective: Create a detailed 6-month execution roadmap to launch and scale a feature called “Time-of-Day Vernacular Playlists” aimed at increasing vernacular content consumption and retention among Indian Tier 2/3 users.
+Context to Assume:
+? Primary goal: Increase daily listening minutes and retention
+
+? Monetization is secondary and long-term
+
+? Android-first, low bandwidth tolerance
+
+? Competing with YouTube and telco-bundled music apps
+
+
+Roadmap Requirements
+Break the plan into 3 phases (0–2 months, 3–4 months, 5–6 months).
+For each phase, provide:
+1. Product & Engineering
+? Key features or iterations shipped
+
+? Technical scope (backend, client, ML, experimentation)
+
+2. Design & Research
+? UX work, usability testing, localization needs
+
+3. Marketing & Growth
+? Go-to-market approach (in-app, partnerships, lifecycle)
+
+4. Operations & Content
+? Curation, moderation, language coverage, partnerships
+
+5. Metrics & Measurement
+? North-star metrics
+
+? Supporting metrics per phase
+
+6. Risks & Mitigations
+? Product, tech, adoption, and business risks
+
+? Clear mitigation strategies
+
+
+Final Output
+? Structured, phase-wise roadmap
+
+? Clear ownership signals
+
+? Practical and execution-focused
+
+? India-specific assumptions, not global defaults
+
+RMP Response
+Greetings. As we look at the Indian market, particularly the Tier 2/3 demographic, we aren't just competing with other streamers; we are competing with the "YouTube habit" and data-scarcity mindsets.
+To win, our "Time-of-Day Vernacular Playlists" must feel like a utility—essential, lightweight, and culturally synced with the user's daily rhythm (e.g., Bhakti in the morning, Khet/Work in the afternoon, Panchayat/Chai in the evening).
+Here is the 6-month execution roadmap.
+
+Phase 1: Foundation & Alpha (Months 0–2)
+Focus: Building the "Low-Bandwidth" infrastructure and localized curation for 3 pilot languages (Hindi, Punjabi, Tamil).
+1. Product & Engineering
+? Feature: "Dynamic Day-Parting Shell." A home-screen module that changes layout based on 6 time slots (Dawn, Morning, Afternoon, Evening, Night, Late Night).
+? Technical Scope: * Backend: Logic to trigger playlist swaps based on local device time.
+? Client: Implementation of "Lite-Mode" assets (low-res imagery) for the module.
+? ML: Cold-start collaborative filtering based on regional metadata rather than user history.
+? Experimentation: A/B test on "Auto-Download" vs. "Stream-only" for a small cohort.
+2. Design & Research
+? Vernacular UX: Designing iconography that resonates (e.g., using a Diya for morning instead of just a sun).
+? User Research: Field visits to Indore, Coimbatore, and Ludhiana to map "Daily Audio Rituals."
+3. Marketing & Growth
+? In-App: "Mera Din, Meri Bhasha" (My Day, My Language) banners.
+? Lifecycle: Triggered push notifications at 7:00 AM (Devotional/Energy) and 6:00 PM (Relaxation).
+4. Operations & Content
+? Curation: Hand-curating 50 "Day-Part" playlists per pilot language.
+? Language Coverage: Hindi, Punjabi, Tamil (Highest Tier 2 density).
+5. Metrics & Measurement
+? North Star: Day-1 and Day-7 Retention.
+? Supporting: Click-through rate (CTR) on the Time-of-Day module.
+
+Phase 2: Scale & Personalization (Months 3–4)
+Focus: Expanding language breadth and optimizing for low-end Android devices.
+1. Product & Engineering
+? Feature: "Offline-First Toggle." An intelligent background sync that pre-caches the "Next Slot" playlist when the user is on Wi-Fi.
+? Technical Scope: * ML: Shift from regional logic to Personalized Vernacular Preference (e.g., if a user in Bihar prefers Bhojpuri over Hindi).
+? Performance: Drastic reduction in app start-up time (T-3 seconds) on 2GB RAM devices.
+2. Design & Research
+? Localization: Beyond translation. Ensuring typography (Devanagari, Tamil script) is highly legible on low-resolution screens.
+? Usability: Testing "One-Tap Play" buttons—reducing friction for non-tech-savvy users.
+3. Marketing & Growth
+? Partnerships: Bundling deals with regional ISPs or pre-installs on budget smartphones (Lava, Micromax, Redmi).
+? Growth: "Refer a Friend" (Referral rewards that unlock data-saving features).
+4. Operations & Content
+? Expansion: Adding Telugu, Marathi, Kannada, and Bengali.
+? Moderation: AI-driven content filtering for regional "Explicit" tags to ensure family-friendly listening.
+5. Metrics & Measurement
+? North Star: Daily Active Users (DAU) / Monthly Active Users (MAU) ratio.
+? Supporting: Average Listening Minutes per Session.
+
+Phase 3: Optimization & Ecosystem (Months 5–6)
+Focus: Turning the feature into a community habit and optimizing the data-cost-to-value ratio.
+1. Product & Engineering
+? Feature: "Vernacular Voice Search." Allowing users to trigger their time-of-day playlists via voice in their native tongue.
+? Technical Scope: Integration with localized NLP models; edge computing for faster voice-to-playlist mapping.
+2. Design & Research
+? Feedback Loops: In-module "Mood Check" (Like/Dislike) to refine the ML model instantly.
+3. Marketing & Growth
+? Influencer Campaign: Partnering with regional "Micro-influencers" (YouTube/Instagram) to showcase how Spotify fits into their local lifestyle.
+? UGC: Allowing users to share their "Morning Vibe" on WhatsApp Status.
+4. Operations & Content
+? Regional Labels: Deepening partnerships with local labels (e.g., T-Series Regional, Aditya Music) for exclusive early access to morning bhaktis or evening folk songs.
+5. Metrics & Measurement
+? North Star: Total Listening Minutes (TLM) in Tier 2/3 cities.
+? Supporting: Percentage of "Offline" plays (indicating successful pre-caching).
+
+Risks & Mitigations
+RiskImpactMitigation StrategyData SensitivityHighDefault to "Data Saver" mode for all Tier 2/3 IP ranges.YouTube DominanceHighEmphasize "Background Play" and "Curated Flows" which YouTube (Free) lacks.ML BiasMediumMaintain a 30% "Human-in-the-Loop" curation to prevent repetitive loops.Low-End HardwareMediumAggressive APK size optimization and removal of non-essential animations.
+Would you like me to draft the specific Internal Product Requirement Document (PRD) for the Phase 1 "Lite-Mode" assets?
+

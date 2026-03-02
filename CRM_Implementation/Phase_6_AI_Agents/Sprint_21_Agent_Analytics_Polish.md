@@ -1,0 +1,197 @@
+# Sprint 21 — Agent Analytics, Insights Agent & Polish
+
+> **Phase**: 6 (AI Agents) | **Duration**: Days 295–308 (2 weeks)  
+> **Dependencies**: Sprint 20 (Sales/Follow-Up/Routing)  
+> **Planning Doc**: [18_AI_Agent_Architecture](../../Planning/18_AI_Agent_Architecture.md)
+
+---
+
+## 🎯 Sprint Goal
+
+Ship the **Insights Agent** (proactive business intelligence), the **Agent Analytics Dashboard** (operational metrics for all AI agents), and polish the entire AI agent system — prompt optimization, A/B testing, and production hardening.
+
+---
+
+## 📋 Task Breakdown
+
+### 21.1 Insights Agent `[NEW]`
+
+- [ ] **21.1.1** Create Insights Agent config:
+  - Model: GPT-4o (complex analysis)
+  - Autonomy: Level 1 (suggestions only — surfaces insights, never takes action)
+  - Tools: `get_dashboard_stats`, `get_campaign_performance`, `get_deal_pipeline`, `get_contact_analytics`
+  - Trigger: Daily scheduled run (6 AM IST) + on-demand "Ask AI" button
+- [ ] **21.1.2** Build daily insights generation:
+  - Analyze last 24h of metrics → generate 3-5 actionable insights
+  - Examples:
+    - "🔥 Lead velocity increased 23% this week — 5 new leads from Instagram"
+    - "⚠️ Deal #1042 with Ajay has been in 'Proposal' stage for 7 days — consider following up"
+    - "📈 Your WhatsApp campaign 'Diwali Sale' had 45% open rate (vs 32% avg) — consider replicating template"
+    - "🚨 3 customers haven't responded in 5+ days — risk of churn"
+- [ ] **21.1.3** Build notification card UI:
+  - Insights appear in dashboard "AI Insights" widget
+  - Each insight has: icon, title, description, action button
+  - Action button: "Follow up", "View deal", "Create campaign", "Dismiss"
+  - Mark insights as helpful/not helpful (feedback for improvement)
+- [ ] **21.1.4** Build "Ask AI" chat interface:
+  - Button in dashboard → opens chat popover
+  - User asks natural language questions about their data
+  - "How many deals did we close this month?" → Agent queries dashboard stats → returns answer
+  - "Which agent has the most conversations?" → Agent queries → returns ranked list
+- [ ] **21.1.4a** 🆕 **Enhancement: Global Accessibility** — Move ✨ FAB from dashboard-only to **App Shell layout** (every page):
+  - Floating action button (bottom-right, 48px, blue #3b82f6, sparkle icon) available globally
+  - Slide-in panel from right (not popover) — matches Figma Screen #96 design
+  - Auto-detect current page route → pre-load relevant entity context
+  - On `/contacts/:id` → "Tell me about this contact" auto-works without specifying ID
+  - On `/deals/:id` → deal context pre-loaded for coaching queries
+  - Ref: Salesforce Copilot, HubSpot Breeze — both accessible from every page
+- [ ] **21.1.4b** 🆕 **Enhancement: Action Execution via Chat** — Connect Ask AI to **full 17-tool catalog** (not just 4 analytics tools):
+  - Read actions (existing): `search_contacts`, `get_deal_pipeline`, `get_dashboard_stats`, etc.
+  - Write actions (new): `update_contact`, `create_activity`, `send_template`, `update_deal_stage`
+  - All write actions require **human approval** (Level 2 autonomy) — agent drafts, user confirms
+  - Approval UI: inline confirmation card in chat — "Create deal 'TechNova License' at ₹5L? [Approve] [Edit] [Cancel]"
+  - Example: "Create a deal for Priya at ₹5L" → `create_deal()` → approval card → user confirms → deal created
+  - Example: "Send follow-up to Rahul" → `send_template()` → shows draft → user approves → sent
+  - Ref: Zoho Zia, Salesforce Agentforce — both execute actions with approval
+- [ ] **21.1.4c** 🆕 **Enhancement: On-Demand Conversation Summarization** — New tool `summarize_conversation`:
+  - Input: contactId or contact name
+  - Fetches last conversation messages → LLM summarizes (GPT-4o-mini, ~200 tokens)
+  - Returns: main topic, resolution status, follow-up items, sentiment
+  - Example: "Summarize my last chat with Rahul" → "Rahul asked about enterprise pricing on Feb 14. You shared the ₹8L/yr plan. He needs to check with co-founder. No follow-up yet."
+  - Example: "Give me context before I call Amit" → summarizes all recent activity + conversations
+  - Ref: Zoho Ask Zia — on-demand conversation/contact summaries
+- [ ] **21.1.4d** 🆕 **Enhancement: Deal Coaching / Next-Best-Action** — New tool `analyze_deal`:
+  - Input: dealId
+  - Analyzes: stage duration vs average, days since last activity, activity count, contact engagement
+  - Returns: health score (good/at-risk/stale), risk signals, recommended next action, draft message
+  - Example: "What should I do next for this deal?" → "This deal has been in 'Proposal' for 8 days (avg is 4 days). No activity in 5 days. Recommended: Send follow-up. Draft: 'Hi Amit, checking in on the proposal we shared...'"
+  - Example: "Why is this deal stuck?" → "No contact activity in 12 days. Last interaction was a pricing email. Risk: competitor evaluation. Suggest: schedule a call."
+  - Ref: Salesforce Einstein Copilot — deal coaching and next-best-action
+- [ ] **21.1.5** Weekly summary email (generated by Insights Agent):
+  - Key metrics (deals won, messages sent, leads added)
+  - Top 3 insights for the week
+  - Recommended actions
+
+### 21.2 Agent Analytics Dashboard `[NEW]`
+
+- [ ] **21.2.1** Build `/analytics/ai-agents` page:
+  - **KPI Cards**: Conversations handled (AI), resolution rate, avg response time, daily cost
+  - **Pie Chart**: Conversations by agent type (Sales / Support / Follow-Up)
+  - **Line Chart**: AI resolution rate trend (7d / 30d)
+  - **Bar Chart**: Escalation reasons breakdown
+  - **Table**: Recent agent conversations with status, agent, confidence, cost
+- [ ] **21.2.2** Build per-agent drill-down view:
+  - Agent name + type + status
+  - Conversations handled (today / week / month)
+  - Resolution rate, avg confidence, CSAT score
+  - Top escalation reasons
+  - Token usage + cost
+  - Sample conversations (best + worst performing)
+- [ ] **21.2.3** Build cost tracking dashboard:
+  - Daily cost trend chart
+  - Cost by agent type (pie)
+  - Cost by model (GPT-4o vs 4o-mini)
+  - Budget usage meter (% of daily budget used)
+  - Projected monthly cost
+- [ ] **21.2.4** Build agent conversation log:
+  - Filterable list: by agent, status, confidence, date
+  - Each entry shows: full ReAct trace (thought → tool call → observation → response)
+  - Highlight escalated conversations
+  - Export to CSV
+
+### 21.3 Prompt Optimization & A/B Testing `[NEW]`
+
+- [ ] **21.3.1** Build prompt versioning system:
+  - Store prompt versions in `agent_prompt_versions` table
+  - Each version: prompt text, version number, created_at, performance metrics
+  - Active version per agent per org
+- [ ] **21.3.2** Build prompt A/B testing:
+  - Split traffic 50/50 between two prompt versions
+  - Track: resolution rate, CSAT, escalation rate, avg tokens per version
+  - Admin UI to create test, monitor results, promote winner
+- [ ] **21.3.3** Prompt improvement suggestions:
+  - Analyze escalated conversations
+  - Identify patterns of failure
+  - Suggest prompt modifications to reduce escalations
+  - (Manual implementation — not auto-rewrite)
+
+### 21.4 Production Hardening `[NEW]`
+
+- [ ] **21.4.1** Implement graceful degradation:
+  - OpenAI API down → Queue messages, show "AI temporarily unavailable" tag
+  - High latency → Timeout at 30s, fallback to template response
+  - Budget exhausted → Disable AI for org, notify admin
+- [ ] **21.4.2** Implement retry strategy for LLM calls:
+  - Retry on 429 (rate limit): exponential backoff, max 3 retries
+  - Retry on 500: 1 retry after 2s
+  - Never retry on 400 (bad request — log and fix)
+- [ ] **21.4.3** Implement circuit breaker for OpenAI:
+  - Open after 5 consecutive failures
+  - Half-open after 30 seconds
+  - Close after 3 successful calls
+  - During open: use fallback (template responses or escalate to human)
+- [ ] **21.4.4** Performance optimization:
+  - Prompt caching: cache identical prompts (hash → response) TTL: 10 min
+  - Parallel tool calls: run independent tools concurrently
+  - Streaming responses: Vercel AI SDK for real-time reply display
+- [ ] **21.4.5** Rate limiting:
+  - Per-org: 30 agent calls/minute
+  - Global: 100 agent calls/minute (across all orgs)
+  - Queue excess requests vs reject (configurable)
+
+### 21.5 Onboarding Agent `[NEW]`
+
+- [ ] **21.5.1** Create Onboarding Agent config:
+  - Model: GPT-4o-mini
+  - Autonomy: Level 3 (fully autonomous within onboarding context)
+  - Channel: In-app chat widget (not WhatsApp)
+  - Trigger: First login, or user clicks "Need help?"
+- [ ] **21.5.2** Build onboarding flow:
+  1. Welcome message → Ask about business type
+  2. Suggest relevant setup steps based on industry
+  3. Guide through: Import contacts → Set up WhatsApp → Create first campaign
+  4. Answer setup questions from KB
+  5. Celebrate milestones ("🎉 Your first campaign was sent!")
+- [ ] **21.5.3** Build in-app chat widget:
+  - Floating button (bottom-right)
+  - Chat popover with agent conversation
+  - Contextual help: detect current page → offer relevant tips
+
+### 21.6 Testing
+
+- [ ] **21.6.1** Unit test: Insights generation (mock metrics → verify 3-5 insights)
+- [ ] **21.6.2** Unit test: Circuit breaker state machine (CLOSED → OPEN → HALF_OPEN → CLOSED)
+- [ ] **21.6.3** Integration test: Agent analytics aggregation (create mock data → verify dashboard numbers)
+- [ ] **21.6.4** Integration test: Prompt A/B testing (create test → route traffic → track metrics)
+- [ ] **21.6.5** Integration test: Graceful degradation (simulate OpenAI outage → verify fallback)
+- [ ] **21.6.6** E2E test: Full agent lifecycle — onboarding → support → sales → follow-up → insights
+
+---
+
+## ✅ Sprint Acceptance Criteria
+
+1. Daily insights widget shows 3-5 actionable insights based on real metrics
+2. "Ask AI" chat can answer "How many deals did we close?" using agent tools
+3. Agent analytics dashboard shows all KPIs: resolution rate, cost, escalation reasons
+4. Full ReAct trace is viewable for any agent conversation (debugging audit trail)
+5. When OpenAI is down, system gracefully falls back (no crashes, users informed)
+6. Prompt A/B test can be created and monitored from admin UI
+7. Onboarding Agent guides new user through first-time setup flow
+8. 🆕 Ask AI ✨ FAB is visible on **every page** (not just dashboard), slide-in panel opens
+9. 🆕 Ask AI can **execute write actions** — "Create a deal for Priya at ₹5L" works with approval flow
+10. 🆕 Ask AI can **summarize conversations** — "Summarize my last chat with Rahul" returns 2-3 sentence summary
+11. 🆕 Ask AI provides **deal coaching** — "What should I do next for this deal?" returns health analysis + recommendation
+
+---
+
+## 📊 Sprint Metrics
+
+| Metric | Target |
+|:--|:--:|
+| New API endpoints | ~18 (+3 for enhanced Ask AI tools) |
+| New UI pages/components | 6 (analytics dashboard, cost view, insights widget, **global Ask AI panel**, approval cards, onboarding chat) |
+| Agent types shipped | 2 (Insights, Onboarding) |
+| New agent tools | 3 (`summarize_conversation`, `analyze_deal`, `get_page_context`) |
+| New DB tables | 1 (prompt versions) |
+| Test cases | ~18 (+3 for Ask AI enhancements) |
+| Lines of code | ~4,200 (+700 for Ask AI enhancements) |

@@ -1,0 +1,36 @@
+# Ignore everything
+*
+
+# Allow only necessary files
+!package.json
+!package-lock.json
+!next.config.ts
+!tsconfig.json
+!postcss.config.mjs
+!tailwind.config.ts
+!middleware.ts
+
+# Allow source directories
+!app
+!components
+!lib
+!prisma
+!public
+!types
+!scripts
+
+# Ignore node_modules inside allowed directories
+**/node_modules
+
+# Ignore Next.js build output
+.next
+
+# Ignore development files
+*.md
+*.log
+.env*
+!.env.example
+.git
+.github
+.vscode
+.eslintrc.json

@@ -1,0 +1,352 @@
+
+> apnastack@0.1.0 build
+> next build
+
+   ▲ Next.js 15.5.9
+   - Environments: .env
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 44s
+   Linting and checking validity of types ...
+
+./app/challenges/requests/[id]/page.tsx
+102:6  Warning: React Hook useEffect has a missing dependency: 'fetchRequest'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/challenges/[id]/manage/page.tsx
+109:6  Warning: React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/challenges/[id]/page.tsx
+134:6  Warning: React Hook useEffect has a missing dependency: 'fetchChallenge'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/dashboard/chat/chat-client.tsx
+137:9  Warning: The 'allPublications' conditional could make the dependencies of useCallback Hook (at line 213) change on every render. To fix this, wrap the initialization of 'allPublications' in its own useMemo() Hook.  react-hooks/exhaustive-deps
+137:9  Warning: The 'allPublications' conditional could make the dependencies of useEffect Hook (at line 254) change on every render. To fix this, wrap the initialization of 'allPublications' in its own useMemo() Hook.  react-hooks/exhaustive-deps
+400:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+452:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+591:11  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+762:11  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+1029:19  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+1083:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+1131:11  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./app/dashboard/jobs/jobs-client.tsx
+243:23  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./app/jobs/jobs-board-client.tsx
+96:6  Warning: React Hook useEffect has a missing dependency: 'fetchJobs'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/jobs/[slug]/job-detail-client.tsx
+101:6  Warning: React Hook useEffect has a missing dependency: 'fetchJob'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/mentorship/become-mentor/page.tsx
+594:23  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./app/mentorship/book/[id]/page.tsx
+100:6  Warning: React Hook useEffect has missing dependencies: 'fetchMentor' and 'router'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/mentorship/dashboard/page.tsx
+89:6  Warning: React Hook useEffect has a missing dependency: 'fetchDashboardData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/mentorship/mentors/page.tsx
+92:6  Warning: React Hook useEffect has a missing dependency: 'fetchMentors'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/mentorship/mentors/[id]/edit/page.tsx
+146:6  Warning: React Hook useEffect has a missing dependency: 'fetchMentorProfile'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/mentorship/mentors/[id]/page.tsx
+137:6  Warning: React Hook useEffect has a missing dependency: 'fetchMentor'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/mentorship/page.tsx
+127:6  Warning: React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/mentorship/profile/page.tsx
+109:6  Warning: React Hook useEffect has missing dependencies: 'fetchProfile' and 'router'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/mentorship/programs/[id]/page.tsx
+100:6  Warning: React Hook useEffect has a missing dependency: 'fetchProgram'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/mentorship/sessions/[id]/page.tsx
+112:6  Warning: React Hook useEffect has missing dependencies: 'fetchSession' and 'router'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/posts/[slug]/page.tsx
+217:17  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+239:23  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+298:23  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+331:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+407:25  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+412:29  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+476:17  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+501:15  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+516:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+591:19  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+641:35  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+645:25  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./components/chat-page-client.tsx
+162:11  Warning: The 'allPublications' conditional could make the dependencies of useCallback Hook (at line 210) change on every render. To fix this, wrap the initialization of 'allPublications' in its own useMemo() Hook.  react-hooks/exhaustive-deps
+162:11  Warning: The 'allPublications' conditional could make the dependencies of useEffect Hook (at line 261) change on every render. To fix this, wrap the initialization of 'allPublications' in its own useMemo() Hook.  react-hooks/exhaustive-deps
+435:53  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+495:53  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+642:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+832:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+876:37  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./components/chat-space.tsx
+252:17  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+456:15  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+589:23  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+740:15  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./components/connections-client.tsx
+176:19  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+255:27  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+332:27  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+409:27  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+426:25  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./components/explore-page-client.tsx
+274:53  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+312:49  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+339:45  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+381:41  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./components/profile-client.tsx
+345:11  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+444:19  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+795:29  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+853:29  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./components/profile-page-client.tsx
+223:41  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./components/public-profile-client.tsx
+225:11  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+242:17  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+447:29  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+487:29  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./components/reader-home-client.tsx
+162:53  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+271:49  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./components/user-link.tsx
+44:13  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./components/user-settings-menu.tsx
+74:25  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+95:37  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+   Collecting page data ...
+   Generating static pages (0/135) ...
+   Generating static pages (33/135) 
+   Generating static pages (67/135) 
+   Generating static pages (101/135) 
+ ✓ Generating static pages (135/135)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                          Size  First Load JS  Revalidate  Expire
+┌ ○ /                                             7.06 kB         126 kB          1m      1y
+├ ○ /_not-found                                      1 kB         103 kB
+├ ƒ /[publicationSlug]/sponsor                    3.42 kB         113 kB
+├ ƒ /[publicationSlug]/subscribe                  2.51 kB         108 kB
+├ ƒ /admin/feedback                                 166 B         106 kB
+├ ƒ /api/admin/invite-codes                         432 B         103 kB
+├ ƒ /api/admin/sync-subscriptions                   432 B         103 kB
+├ ƒ /api/ai                                         432 B         103 kB
+├ ƒ /api/analytics/campaign-stats                   432 B         103 kB
+├ ƒ /api/analytics/engagement-overview              432 B         103 kB
+├ ƒ /api/analytics/subscriber-growth                432 B         103 kB
+├ ƒ /api/auth/[...nextauth]                         432 B         103 kB
+├ ƒ /api/auth/signin                                432 B         103 kB
+├ ƒ /api/auth/signup                                432 B         103 kB
+├ ƒ /api/billing/create-checkout                    432 B         103 kB
+├ ƒ /api/billing/portal                             432 B         103 kB
+├ ƒ /api/bookmarks                                  432 B         103 kB
+├ ƒ /api/bookmarks/[postId]                         432 B         103 kB
+├ ƒ /api/branding                                   432 B         103 kB
+├ ƒ /api/campaigns                                  432 B         103 kB
+├ ƒ /api/campaigns/[id]                             432 B         103 kB
+├ ƒ /api/campaigns/[id]/preview                     432 B         103 kB
+├ ƒ /api/campaigns/[id]/spam-check                  432 B         103 kB
+├ ƒ /api/campaigns/[id]/status                      432 B         103 kB
+├ ƒ /api/campaigns/schedule                         432 B         103 kB
+├ ƒ /api/campaigns/send                             432 B         103 kB
+├ ƒ /api/campaigns/test                             432 B         103 kB
+├ ƒ /api/cards                                      432 B         103 kB
+├ ƒ /api/cards/[id]                                 432 B         103 kB
+├ ƒ /api/cards/[id]/click                           432 B         103 kB
+├ ƒ /api/cards/reorder                              432 B         103 kB
+├ ƒ /api/challenges                                 432 B         103 kB
+├ ƒ /api/challenges/[id]                            432 B         103 kB
+├ ƒ /api/challenges/[id]/submissions                432 B         103 kB
+├ ƒ /api/challenges/requests                        432 B         103 kB
+├ ƒ /api/challenges/requests/[id]                   432 B         103 kB
+├ ƒ /api/challenges/requests/[id]/respond           432 B         103 kB
+├ ƒ /api/challenges/submissions                     432 B         103 kB
+├ ƒ /api/challenges/submissions/[id]                432 B         103 kB
+├ ƒ /api/chat/direct                                432 B         103 kB
+├ ƒ /api/chat/direct/[id]                           432 B         103 kB
+├ ƒ /api/chat/reactions                             432 B         103 kB
+├ ƒ /api/chat/replies                               432 B         103 kB
+├ ƒ /api/chat/replies/[id]                          432 B         103 kB
+├ ƒ /api/chat/settings                              432 B         103 kB
+├ ƒ /api/chat/threads                               432 B         103 kB
+├ ƒ /api/chat/threads/[id]                          432 B         103 kB
+├ ƒ /api/drip/sequences                             432 B         103 kB
+├ ƒ /api/drip/sequences/[id]                        432 B         103 kB
+├ ƒ /api/drip/sequences/[id]/enroll                 432 B         103 kB
+├ ƒ /api/drip/sequences/[id]/steps                  432 B         103 kB
+├ ƒ /api/feedback                                   432 B         103 kB
+├ ƒ /api/health                                     432 B         103 kB
+├ ƒ /api/jobs                                       432 B         103 kB
+├ ƒ /api/jobs/[id]                                  432 B         103 kB
+├ ƒ /api/jobs/[id]/apply                            432 B         103 kB
+├ ƒ /api/jobs/profile                               432 B         103 kB
+├ ƒ /api/jobs/toggle                                432 B         103 kB
+├ ƒ /api/mentorship/match                           432 B         103 kB
+├ ƒ /api/mentorship/mentee                          432 B         103 kB
+├ ƒ /api/mentorship/mentors                         432 B         103 kB
+├ ƒ /api/mentorship/mentors/[id]                    432 B         103 kB
+├ ƒ /api/mentorship/payouts                         432 B         103 kB
+├ ƒ /api/mentorship/plans                           432 B         103 kB
+├ ƒ /api/mentorship/plans/[id]                      432 B         103 kB
+├ ƒ /api/mentorship/plans/[id]/subscribe            432 B         103 kB
+├ ƒ /api/mentorship/programs                        432 B         103 kB
+├ ƒ /api/mentorship/programs/[id]                   432 B         103 kB
+├ ƒ /api/mentorship/programs/[id]/enroll            432 B         103 kB
+├ ƒ /api/mentorship/reviews                         432 B         103 kB
+├ ƒ /api/mentorship/reviews/[id]                    432 B         103 kB
+├ ƒ /api/mentorship/sessions                        432 B         103 kB
+├ ƒ /api/mentorship/sessions/[id]                   432 B         103 kB
+├ ƒ /api/monetize/discounts                         432 B         103 kB
+├ ƒ /api/monetize/orders                            432 B         103 kB
+├ ƒ /api/monetize/products                          432 B         103 kB
+├ ƒ /api/monetize/products/upload-file              432 B         103 kB
+├ ƒ /api/monetize/revenue                           432 B         103 kB
+├ ƒ /api/notifications                              432 B         103 kB
+├ ƒ /api/onboarding                                 432 B         103 kB
+├ ƒ /api/orders/[id]/download                       432 B         103 kB
+├ ƒ /api/posts                                      432 B         103 kB
+├ ƒ /api/posts/[id]                                 432 B         103 kB
+├ ƒ /api/posts/[id]/access                          432 B         103 kB
+├ ƒ /api/posts/[id]/comments                        432 B         103 kB
+├ ƒ /api/posts/[id]/like                            432 B         103 kB
+├ ƒ /api/posts/[id]/report                          432 B         103 kB
+├ ƒ /api/posts/[id]/restack                         432 B         103 kB
+├ ƒ /api/posts/import                               432 B         103 kB
+├ ƒ /api/posts/view                                 432 B         103 kB
+├ ƒ /api/public/homepage                            432 B         103 kB
+├ ƒ /api/public/posts                               432 B         103 kB
+├ ƒ /api/publications                               432 B         103 kB
+├ ƒ /api/reader/checkout                            432 B         103 kB
+├ ƒ /api/referrals/[code]/stats                     432 B         103 kB
+├ ƒ /api/referrals/codes                            432 B         103 kB
+├ ƒ /api/search                                     432 B         103 kB
+├ ƒ /api/settings                                   432 B         103 kB
+├ ƒ /api/sponsorships/[id]/confirm                  432 B         103 kB
+├ ƒ /api/sponsorships/[id]/deliver                  432 B         103 kB
+├ ƒ /api/sponsorships/inquire                       432 B         103 kB
+├ ƒ /api/sponsorships/slots                         432 B         103 kB
+├ ƒ /api/subscribe                                  432 B         103 kB
+├ ƒ /api/subscribers                                432 B         103 kB
+├ ƒ /api/subscribers/add                            432 B         103 kB
+├ ƒ /api/subscribers/import                         432 B         103 kB
+├ ƒ /api/subscribers/me                             432 B         103 kB
+├ ƒ /api/subscribers/me/export                      432 B         103 kB
+├ ƒ /api/track/click/[campaignId]/[subscriberId]    432 B         103 kB
+├ ƒ /api/track/open/[campaignId]/[subscriberId]     432 B         103 kB
+├ ƒ /api/unsubscribe                                432 B         103 kB
+├ ƒ /api/users/[username]/cards                     432 B         103 kB
+├ ƒ /api/users/block                                432 B         103 kB
+├ ƒ /api/users/follow                               432 B         103 kB
+├ ƒ /api/users/mute                                 432 B         103 kB
+├ ƒ /api/verify-email                               432 B         103 kB
+├ ƒ /api/webhooks/razorpay                          432 B         103 kB
+├ ƒ /api/webhooks/resend                            432 B         103 kB
+├ ƒ /api/webhooks/stripe                            432 B         103 kB
+├ ○ /auth/signin                                  2.82 kB         116 kB
+├ ○ /auth/signup                                  3.07 kB         116 kB
+├ ○ /challenges                                   8.06 kB         116 kB
+├ ƒ /challenges/[id]                              6.36 kB         115 kB
+├ ƒ /challenges/[id]/manage                       5.79 kB         114 kB
+├ ○ /challenges/new                               5.93 kB         114 kB
+├ ƒ /challenges/requests/[id]                     5.57 kB         114 kB
+├ ○ /challenges/requests/new                      5.58 kB         114 kB
+├ ƒ /chat                                         6.25 kB         133 kB
+├ ƒ /dashboard                                    5.27 kB         131 kB
+├ ƒ /dashboard/analytics                          11.4 kB         240 kB
+├ ƒ /dashboard/billing                            5.41 kB         131 kB
+├ ƒ /dashboard/branding                           4.09 kB         135 kB
+├ ƒ /dashboard/campaigns                          1.98 kB         128 kB
+├ ○ /dashboard/campaigns/new                      11.1 kB         137 kB
+├ ƒ /dashboard/cards                              6.46 kB         132 kB
+├ ƒ /dashboard/chat                               7.41 kB         132 kB
+├ ○ /dashboard/export                             2.94 kB         129 kB
+├ ƒ /dashboard/jobs                               4.98 kB         131 kB
+├ ƒ /dashboard/jobs/new                           5.31 kB         131 kB
+├ ƒ /dashboard/monetize                           3.14 kB         232 kB
+├ ○ /dashboard/monetize/discounts                 5.76 kB         132 kB
+├ ○ /dashboard/monetize/orders                     3.9 kB         130 kB
+├ ○ /dashboard/monetize/products                  4.65 kB         131 kB
+├ ƒ /dashboard/monetize/sponsorships              4.71 kB         131 kB
+├ ○ /dashboard/monetize/subscriptions             3.69 kB         130 kB
+├ ƒ /dashboard/posts                              3.68 kB         130 kB
+├ ƒ /dashboard/posts/edit/[id]                    5.55 kB         131 kB
+├ ƒ /dashboard/posts/import                       4.38 kB         130 kB
+├ ○ /dashboard/posts/new                          4.78 kB         131 kB
+├ ƒ /dashboard/profile                            6.89 kB         133 kB
+├ ƒ /dashboard/profile/connections                 4.1 kB         130 kB
+├ ƒ /dashboard/quick-start                        1.98 kB         128 kB
+├ ƒ /dashboard/referrals                          4.29 kB         130 kB
+├ ƒ /dashboard/settings                           4.75 kB         131 kB
+├ ƒ /dashboard/subscribers                        1.98 kB         128 kB
+├ ○ /dashboard/subscribers/add                    3.52 kB         129 kB
+├ ƒ /dashboard/subscribers/import                 3.69 kB         130 kB
+├ ƒ /explore                                      5.21 kB         116 kB
+├ ƒ /home                                         4.05 kB         115 kB
+├ ○ /jobs                                         4.71 kB         118 kB
+├ ƒ /jobs/[slug]                                  5.26 kB         119 kB
+├ ƒ /library                                      3.51 kB         133 kB
+├ ○ /mentorship                                   7.87 kB         129 kB
+├ ○ /mentorship/become-mentor                     9.61 kB         126 kB
+├ ƒ /mentorship/book/[id]                         5.36 kB         127 kB
+├ ○ /mentorship/dashboard                         7.43 kB         129 kB
+├ ○ /mentorship/how-it-works                      6.08 kB         119 kB
+├ ○ /mentorship/marketing                         6.16 kB         122 kB
+├ ○ /mentorship/mentors                           5.21 kB         127 kB
+├ ƒ /mentorship/mentors/[id]                      7.39 kB         129 kB
+├ ƒ /mentorship/mentors/[id]/edit                 6.23 kB         122 kB
+├ ○ /mentorship/payouts                           5.15 kB         121 kB
+├ ○ /mentorship/plans                             5.43 kB         122 kB
+├ ○ /mentorship/profile                           7.11 kB         123 kB
+├ ○ /mentorship/programs                          5.24 kB         127 kB
+├ ƒ /mentorship/programs/[id]                      5.7 kB         127 kB
+├ ○ /mentorship/programs/create                   4.65 kB         121 kB
+├ ƒ /mentorship/sessions/[id]                     5.32 kB         127 kB
+├ ○ /onboarding                                    7.6 kB         120 kB
+├ ○ /posts                                        3.12 kB         117 kB
+├ ƒ /posts/[slug]                                 56.8 kB         186 kB
+├ ƒ /profile                                      3.94 kB         115 kB
+├ ƒ /r/[code]                                      2.9 kB         122 kB
+├ ○ /robots.txt                                     432 B         103 kB
+├ ○ /sitemap.xml                                    432 B         103 kB
+├ ƒ /stats                                        4.28 kB         123 kB
+├ ƒ /u/[handle]                                   5.07 kB         111 kB
+├ ○ /unsubscribe                                  1.21 kB         107 kB
+├ ƒ /user-posts                                   3.81 kB         130 kB
+└ ○ /verify-email                                 1.95 kB         107 kB
++ First Load JS shared by all                      102 kB
+  ├ chunks/1255-8befde0980f5cba9.js               45.6 kB
+  ├ chunks/4bd1b696-100b9d70ed4e49c1.js           54.2 kB
+  └ other shared chunks (total)                   2.26 kB
+
+
+ƒ Middleware                                       183 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

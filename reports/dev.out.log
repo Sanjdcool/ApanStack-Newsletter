@@ -1,0 +1,24 @@
+
+> apnastack@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.5.9
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.31.96:3000
+   - Environments: .env
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+ ✓ Starting...
+ ✓ Ready in 10.3s
+ ○ Compiling / ...
+ ✓ Compiled / in 12.2s (719 modules)
+ GET / 200 in 1991ms
+ ✓ Compiled in 2.1s (294 modules)
+ GET / 200 in 1197ms
+ ○ Compiling /posts/[slug] ...
+ ✓ Compiled /posts/[slug] in 11.4s (2113 modules)
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 2.5s (2453 modules)
+ GET /posts/welcome-to-apnastack 500 in 21058ms
+ GET /posts/welcome-to-apnastack 500 in 16713ms

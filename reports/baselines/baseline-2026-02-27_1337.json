@@ -1,0 +1,2616 @@
+{
+  "timestamp": "2026-02-27T08:07:48.350Z",
+  "summary": {
+    "apiRoutes": 111,
+    "pageRoutes": 71,
+    "prismaModels": 62,
+    "clientComponents": 28,
+    "totalFetchCalls": 171,
+    "wiredPages": 34,
+    "apiRoutesWithNoConsumer": 44
+  },
+  "apiRoutes": [
+    {
+      "route": "/api/admin/sync-subscriptions",
+      "file": "app/api/admin/sync-subscriptions/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/ai",
+      "file": "app/api/ai/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/analytics/campaign-stats",
+      "file": "app/api/analytics/campaign-stats/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/analytics/engagement-overview",
+      "file": "app/api/analytics/engagement-overview/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/analytics/subscriber-growth",
+      "file": "app/api/analytics/subscriber-growth/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/auth/signin",
+      "file": "app/api/auth/signin/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/auth/signup",
+      "file": "app/api/auth/signup/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/auth/[...nextauth]",
+      "file": "app/api/auth/[...nextauth]/route.ts",
+      "methods": []
+    },
+    {
+      "route": "/api/billing/create-checkout",
+      "file": "app/api/billing/create-checkout/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/billing/portal",
+      "file": "app/api/billing/portal/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/bookmarks",
+      "file": "app/api/bookmarks/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/bookmarks/[postId]",
+      "file": "app/api/bookmarks/[postId]/route.ts",
+      "methods": [
+        "GET",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/branding",
+      "file": "app/api/branding/route.ts",
+      "methods": [
+        "GET",
+        "PUT"
+      ]
+    },
+    {
+      "route": "/api/campaigns",
+      "file": "app/api/campaigns/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/campaigns/schedule",
+      "file": "app/api/campaigns/schedule/route.ts",
+      "methods": [
+        "POST",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/campaigns/send",
+      "file": "app/api/campaigns/send/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/campaigns/test",
+      "file": "app/api/campaigns/test/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/campaigns/[id]/preview",
+      "file": "app/api/campaigns/[id]/preview/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/campaigns/[id]",
+      "file": "app/api/campaigns/[id]/route.ts",
+      "methods": [
+        "GET",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/campaigns/[id]/spam-check",
+      "file": "app/api/campaigns/[id]/spam-check/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/campaigns/[id]/status",
+      "file": "app/api/campaigns/[id]/status/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/cards/reorder",
+      "file": "app/api/cards/reorder/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/cards",
+      "file": "app/api/cards/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/cards/[id]/click",
+      "file": "app/api/cards/[id]/click/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/cards/[id]",
+      "file": "app/api/cards/[id]/route.ts",
+      "methods": [
+        "DELETE",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/challenges/requests",
+      "file": "app/api/challenges/requests/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/challenges/requests/[id]/respond",
+      "file": "app/api/challenges/requests/[id]/respond/route.ts",
+      "methods": [
+        "POST",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/challenges/requests/[id]",
+      "file": "app/api/challenges/requests/[id]/route.ts",
+      "methods": [
+        "GET",
+        "DELETE",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/challenges",
+      "file": "app/api/challenges/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/challenges/submissions",
+      "file": "app/api/challenges/submissions/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/challenges/submissions/[id]",
+      "file": "app/api/challenges/submissions/[id]/route.ts",
+      "methods": [
+        "DELETE",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/challenges/[id]",
+      "file": "app/api/challenges/[id]/route.ts",
+      "methods": [
+        "GET",
+        "DELETE",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/challenges/[id]/submissions",
+      "file": "app/api/challenges/[id]/submissions/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/chat/direct",
+      "file": "app/api/chat/direct/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/chat/direct/[id]",
+      "file": "app/api/chat/direct/[id]/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/chat/reactions",
+      "file": "app/api/chat/reactions/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/chat/replies",
+      "file": "app/api/chat/replies/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/chat/replies/[id]",
+      "file": "app/api/chat/replies/[id]/route.ts",
+      "methods": [
+        "DELETE",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/chat/settings",
+      "file": "app/api/chat/settings/route.ts",
+      "methods": [
+        "GET",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/chat/threads",
+      "file": "app/api/chat/threads/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/chat/threads/[id]",
+      "file": "app/api/chat/threads/[id]/route.ts",
+      "methods": [
+        "GET",
+        "DELETE",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/drip/sequences",
+      "file": "app/api/drip/sequences/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/drip/sequences/[id]/enroll",
+      "file": "app/api/drip/sequences/[id]/enroll/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/drip/sequences/[id]",
+      "file": "app/api/drip/sequences/[id]/route.ts",
+      "methods": [
+        "DELETE",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/drip/sequences/[id]/steps",
+      "file": "app/api/drip/sequences/[id]/steps/route.ts",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/health",
+      "file": "app/api/health/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/jobs/profile",
+      "file": "app/api/jobs/profile/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/jobs",
+      "file": "app/api/jobs/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/jobs/toggle",
+      "file": "app/api/jobs/toggle/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/jobs/[id]/apply",
+      "file": "app/api/jobs/[id]/apply/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/jobs/[id]",
+      "file": "app/api/jobs/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/mentorship/match",
+      "file": "app/api/mentorship/match/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/mentorship/mentee",
+      "file": "app/api/mentorship/mentee/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/mentorship/mentors",
+      "file": "app/api/mentorship/mentors/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/mentorship/mentors/[id]",
+      "file": "app/api/mentorship/mentors/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/mentorship/payouts",
+      "file": "app/api/mentorship/payouts/route.ts",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/mentorship/plans",
+      "file": "app/api/mentorship/plans/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/mentorship/plans/[id]",
+      "file": "app/api/mentorship/plans/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/mentorship/plans/[id]/subscribe",
+      "file": "app/api/mentorship/plans/[id]/subscribe/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/mentorship/programs",
+      "file": "app/api/mentorship/programs/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/mentorship/programs/[id]/enroll",
+      "file": "app/api/mentorship/programs/[id]/enroll/route.ts",
+      "methods": [
+        "POST",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/mentorship/programs/[id]",
+      "file": "app/api/mentorship/programs/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/mentorship/reviews",
+      "file": "app/api/mentorship/reviews/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/mentorship/reviews/[id]",
+      "file": "app/api/mentorship/reviews/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/mentorship/sessions",
+      "file": "app/api/mentorship/sessions/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/mentorship/sessions/[id]",
+      "file": "app/api/mentorship/sessions/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PUT"
+      ]
+    },
+    {
+      "route": "/api/monetize/discounts",
+      "file": "app/api/monetize/discounts/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/monetize/orders",
+      "file": "app/api/monetize/orders/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/monetize/products",
+      "file": "app/api/monetize/products/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/monetize/products/upload-file",
+      "file": "app/api/monetize/products/upload-file/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/monetize/revenue",
+      "file": "app/api/monetize/revenue/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/notifications",
+      "file": "app/api/notifications/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/onboarding",
+      "file": "app/api/onboarding/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/orders/[id]/download",
+      "file": "app/api/orders/[id]/download/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/posts/import",
+      "file": "app/api/posts/import/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/posts",
+      "file": "app/api/posts/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/posts/view",
+      "file": "app/api/posts/view/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/posts/[id]/access",
+      "file": "app/api/posts/[id]/access/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/posts/[id]/comments",
+      "file": "app/api/posts/[id]/comments/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/posts/[id]/like",
+      "file": "app/api/posts/[id]/like/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/posts/[id]/report",
+      "file": "app/api/posts/[id]/report/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/posts/[id]/restack",
+      "file": "app/api/posts/[id]/restack/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/posts/[id]",
+      "file": "app/api/posts/[id]/route.ts",
+      "methods": [
+        "GET",
+        "DELETE",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/public/homepage",
+      "file": "app/api/public/homepage/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/public/posts",
+      "file": "app/api/public/posts/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/publications",
+      "file": "app/api/publications/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/reader/checkout",
+      "file": "app/api/reader/checkout/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/referrals/codes",
+      "file": "app/api/referrals/codes/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/referrals/[code]/stats",
+      "file": "app/api/referrals/[code]/stats/route.ts",
+      "methods": [
+        "GET",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/search",
+      "file": "app/api/search/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/settings",
+      "file": "app/api/settings/route.ts",
+      "methods": [
+        "GET",
+        "PUT"
+      ]
+    },
+    {
+      "route": "/api/sponsorships/inquire",
+      "file": "app/api/sponsorships/inquire/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/sponsorships/slots",
+      "file": "app/api/sponsorships/slots/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/sponsorships/[id]/confirm",
+      "file": "app/api/sponsorships/[id]/confirm/route.ts",
+      "methods": [
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/sponsorships/[id]/deliver",
+      "file": "app/api/sponsorships/[id]/deliver/route.ts",
+      "methods": [
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/subscribe",
+      "file": "app/api/subscribe/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/subscribers/add",
+      "file": "app/api/subscribers/add/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/subscribers/import",
+      "file": "app/api/subscribers/import/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/subscribers/me",
+      "file": "app/api/subscribers/me/route.ts",
+      "methods": [
+        "GET",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/subscribers",
+      "file": "app/api/subscribers/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/track/click/[campaignId]/[subscriberId]",
+      "file": "app/api/track/click/[campaignId]/[subscriberId]/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/track/open/[campaignId]/[subscriberId]",
+      "file": "app/api/track/open/[campaignId]/[subscriberId]/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/unsubscribe",
+      "file": "app/api/unsubscribe/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/users/block",
+      "file": "app/api/users/block/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/users/follow",
+      "file": "app/api/users/follow/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/users/mute",
+      "file": "app/api/users/mute/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/users/[username]/cards",
+      "file": "app/api/users/[username]/cards/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/verify-email",
+      "file": "app/api/verify-email/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/webhooks/razorpay",
+      "file": "app/api/webhooks/razorpay/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/webhooks/resend",
+      "file": "app/api/webhooks/resend/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/webhooks/stripe",
+      "file": "app/api/webhooks/stripe/route.ts",
+      "methods": [
+        "POST"
+      ]
+    }
+  ],
+  "pageRoutes": [
+    {
+      "route": "/auth/signin",
+      "file": "app/auth/signin/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/auth/signin"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/auth/signup",
+      "file": "app/auth/signup/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/auth/signup"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/challenges/new",
+      "file": "app/challenges/new/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/challenges"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/challenges",
+      "file": "app/challenges/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/challenges?limit=12&status=OPEN",
+        "/api/challenges/requests?limit=12"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/challenges/requests/new",
+      "file": "app/challenges/requests/new/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/challenges/requests"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/challenges/requests/[id]",
+      "file": "app/challenges/requests/[id]/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/challenges/requests/${id}",
+        "/api/challenges/requests/${id}/respond",
+        "/api/challenges/requests/${id}/respond"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/challenges/[id]/manage",
+      "file": "app/challenges/[id]/manage/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/challenges/${id}",
+        "/api/challenges/${id}/submissions",
+        "/api/challenges/submissions/${submissionId}",
+        "/api/challenges/${id}",
+        "/api/challenges/${id}"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/challenges/[id]",
+      "file": "app/challenges/[id]/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/challenges/${id}",
+        "/api/challenges/${id}/submissions"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/chat",
+      "file": "app/chat/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/analytics",
+      "file": "app/dashboard/analytics/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/billing",
+      "file": "app/dashboard/billing/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/branding",
+      "file": "app/dashboard/branding/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/campaigns/new",
+      "file": "app/dashboard/campaigns/new/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/analytics/engagement-overview",
+        "/api/campaigns/${id}",
+        "/api/campaigns/test",
+        "/api/campaigns",
+        "/api/campaigns/send"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/campaigns",
+      "file": "app/dashboard/campaigns/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/cards",
+      "file": "app/dashboard/cards/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/chat",
+      "file": "app/dashboard/chat/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/export",
+      "file": "app/dashboard/export/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/jobs/new",
+      "file": "app/dashboard/jobs/new/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/jobs",
+      "file": "app/dashboard/jobs/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/monetize/discounts",
+      "file": "app/dashboard/monetize/discounts/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/monetize/discounts",
+        "/api/monetize/products",
+        "/api/monetize/discounts"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/monetize/orders",
+      "file": "app/dashboard/monetize/orders/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/monetize/orders"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/monetize",
+      "file": "app/dashboard/monetize/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/monetize/products",
+      "file": "app/dashboard/monetize/products/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/monetize/products"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/monetize/sponsorships",
+      "file": "app/dashboard/monetize/sponsorships/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/monetize/subscriptions",
+      "file": "app/dashboard/monetize/subscriptions/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard",
+      "file": "app/dashboard/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/posts/edit/[id]",
+      "file": "app/dashboard/posts/edit/[id]/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/posts/${postId}",
+        "/api/posts/${postId}",
+        "/api/posts/${postId}"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/posts/import",
+      "file": "app/dashboard/posts/import/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/posts/new",
+      "file": "app/dashboard/posts/new/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/posts"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/posts",
+      "file": "app/dashboard/posts/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/profile/connections",
+      "file": "app/dashboard/profile/connections/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/profile",
+      "file": "app/dashboard/profile/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/referrals",
+      "file": "app/dashboard/referrals/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/settings",
+      "file": "app/dashboard/settings/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/subscribers/add",
+      "file": "app/dashboard/subscribers/add/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/subscribers/add"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/subscribers/import",
+      "file": "app/dashboard/subscribers/import/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/subscribers",
+      "file": "app/dashboard/subscribers/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/explore",
+      "file": "app/explore/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/home",
+      "file": "app/home/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/jobs",
+      "file": "app/jobs/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/jobs/[slug]",
+      "file": "app/jobs/[slug]/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/library",
+      "file": "app/library/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/become-mentor",
+      "file": "app/mentorship/become-mentor/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/mentorship/mentors"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/book/[id]",
+      "file": "app/mentorship/book/[id]/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/mentorship/mentors/${mentorId}",
+        "/api/mentorship/sessions"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/dashboard",
+      "file": "app/mentorship/dashboard/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/mentorship/sessions?limit=20",
+        "/api/mentorship/mentors?userId=",
+        "/api/mentorship/programs?enrolled=true",
+        "/api/mentorship/programs?mentorId=${mentorProfile.id}",
+        "/api/mentorship/sessions?mentorId=${mentorProfile.id}&role=mentor",
+        "/api/mentorship/reviews?limit=5",
+        "/api/chat/direct"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/how-it-works",
+      "file": "app/mentorship/how-it-works/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/marketing",
+      "file": "app/mentorship/marketing/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/mentorship/mentors/me"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/mentors",
+      "file": "app/mentorship/mentors/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/mentorship/mentors?${params}"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/mentors/[id]/edit",
+      "file": "app/mentorship/mentors/[id]/edit/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/mentorship/mentors/${mentorId}",
+        "/api/mentorship/mentors/${mentorId}"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/mentors/[id]",
+      "file": "app/mentorship/mentors/[id]/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/mentorship/mentors/${mentorId}",
+        "/api/mentorship/reviews?mentorId=${mentorId}&limit=10",
+        "/api/chat/direct"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship",
+      "file": "app/mentorship/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/mentorship/mentors?limit=12",
+        "/api/mentorship/programs?limit=6",
+        "/api/mentorship/match?limit=6",
+        "/api/mentorship/mentors?${params}"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/payouts",
+      "file": "app/mentorship/payouts/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/mentorship/payouts",
+        "/api/mentorship/payouts",
+        "/api/mentorship/payouts"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/plans",
+      "file": "app/mentorship/plans/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/mentorship/plans?mentorId=current",
+        "/api/mentorship/plans"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/profile",
+      "file": "app/mentorship/profile/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/mentorship/mentee",
+        "/api/settings",
+        "/api/mentorship/mentee"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/programs/create",
+      "file": "app/mentorship/programs/create/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/mentorship/programs"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/programs",
+      "file": "app/mentorship/programs/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/mentorship/programs?limit=50",
+        "/api/mentorship/programs?${params}"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/programs/[id]",
+      "file": "app/mentorship/programs/[id]/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/mentorship/programs/${programId}",
+        "/api/mentorship/programs/${programId}/enroll"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/sessions/[id]",
+      "file": "app/mentorship/sessions/[id]/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/mentorship/sessions/${sessionId}",
+        "/api/mentorship/sessions/${sessionId}",
+        "/api/mentorship/sessions/${sessionId}",
+        "/api/mentorship/sessions/${sessionId}",
+        "/api/mentorship/reviews"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/onboarding",
+      "file": "app/onboarding/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/onboarding",
+        "/api/onboarding"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/",
+      "file": "app/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/posts",
+      "file": "app/posts/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/public/posts?page=${currentPage}&limit=20"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/posts/[slug]",
+      "file": "app/posts/[slug]/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/profile",
+      "file": "app/profile/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/r/[code]",
+      "file": "app/r/[code]/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/stats",
+      "file": "app/stats/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/u/[handle]",
+      "file": "app/u/[handle]/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/unsubscribe",
+      "file": "app/unsubscribe/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/unsubscribe?token=${encodeURIComponent(token)}"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/user-posts",
+      "file": "app/user-posts/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/verify-email",
+      "file": "app/verify-email/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [
+        "/api/verify-email?token=${token}"
+      ],
+      "actionsCalled": []
+    },
+    {
+      "route": "/[publicationSlug]/sponsor",
+      "file": "app/[publicationSlug]/sponsor/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/[publicationSlug]/subscribe",
+      "file": "app/[publicationSlug]/subscribe/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    }
+  ],
+  "prismaModels": [
+    {
+      "name": "User",
+      "fields": 47
+    },
+    {
+      "name": "Account",
+      "fields": 13
+    },
+    {
+      "name": "Session",
+      "fields": 5
+    },
+    {
+      "name": "VerificationToken",
+      "fields": 3
+    },
+    {
+      "name": "Publication",
+      "fields": 47
+    },
+    {
+      "name": "Post",
+      "fields": 31
+    },
+    {
+      "name": "PostLike",
+      "fields": 6
+    },
+    {
+      "name": "PostComment",
+      "fields": 13
+    },
+    {
+      "name": "PostRestack",
+      "fields": 8
+    },
+    {
+      "name": "PostView",
+      "fields": 7
+    },
+    {
+      "name": "UserFollow",
+      "fields": 6
+    },
+    {
+      "name": "UserBlock",
+      "fields": 6
+    },
+    {
+      "name": "UserMute",
+      "fields": 6
+    },
+    {
+      "name": "ContentReport",
+      "fields": 18
+    },
+    {
+      "name": "Subscriber",
+      "fields": 30
+    },
+    {
+      "name": "EmailCampaign",
+      "fields": 20
+    },
+    {
+      "name": "SubscriberEngagement",
+      "fields": 25
+    },
+    {
+      "name": "Product",
+      "fields": 18
+    },
+    {
+      "name": "Order",
+      "fields": 21
+    },
+    {
+      "name": "Discount",
+      "fields": 16
+    },
+    {
+      "name": "PaymentSettings",
+      "fields": 24
+    },
+    {
+      "name": "ChatThread",
+      "fields": 16
+    },
+    {
+      "name": "ChatReply",
+      "fields": 16
+    },
+    {
+      "name": "ChatReaction",
+      "fields": 9
+    },
+    {
+      "name": "ChatReadStatus",
+      "fields": 5
+    },
+    {
+      "name": "DirectConversation",
+      "fields": 8
+    },
+    {
+      "name": "DirectMessage",
+      "fields": 10
+    },
+    {
+      "name": "JobSeekerProfile",
+      "fields": 27
+    },
+    {
+      "name": "JobListing",
+      "fields": 32
+    },
+    {
+      "name": "JobApplication",
+      "fields": 31
+    },
+    {
+      "name": "MentorProfile",
+      "fields": 43
+    },
+    {
+      "name": "MenteeProfile",
+      "fields": 28
+    },
+    {
+      "name": "MentorshipSession",
+      "fields": 31
+    },
+    {
+      "name": "GroupMentorshipProgram",
+      "fields": 29
+    },
+    {
+      "name": "GroupProgramEnrollment",
+      "fields": 13
+    },
+    {
+      "name": "MentorReview",
+      "fields": 18
+    },
+    {
+      "name": "MentorshipPlan",
+      "fields": 28
+    },
+    {
+      "name": "MentorshipPlanSubscription",
+      "fields": 41
+    },
+    {
+      "name": "ChallengeRequest",
+      "fields": 18
+    },
+    {
+      "name": "Challenge",
+      "fields": 33
+    },
+    {
+      "name": "ChallengeResponse",
+      "fields": 14
+    },
+    {
+      "name": "ChallengeSubmission",
+      "fields": 43
+    },
+    {
+      "name": "ContextualCard",
+      "fields": 18
+    },
+    {
+      "name": "PostSummary",
+      "fields": 21
+    },
+    {
+      "name": "SocialConnection",
+      "fields": 13
+    },
+    {
+      "name": "SocialPost",
+      "fields": 20
+    },
+    {
+      "name": "UserAIProvider",
+      "fields": 10
+    },
+    {
+      "name": "SubscriberSnapshot",
+      "fields": 9
+    },
+    {
+      "name": "StyleProfile",
+      "fields": 20
+    },
+    {
+      "name": "PayoutMethod",
+      "fields": 19
+    },
+    {
+      "name": "PayoutTransaction",
+      "fields": 15
+    },
+    {
+      "name": "WebhookEvent",
+      "fields": 11
+    },
+    {
+      "name": "SponsorshipSlot",
+      "fields": 10
+    },
+    {
+      "name": "Sponsorship",
+      "fields": 12
+    },
+    {
+      "name": "ReferralCode",
+      "fields": 10
+    },
+    {
+      "name": "Referral",
+      "fields": 8
+    },
+    {
+      "name": "DripSequence",
+      "fields": 10
+    },
+    {
+      "name": "DripStep",
+      "fields": 7
+    },
+    {
+      "name": "DripEnrollment",
+      "fields": 9
+    },
+    {
+      "name": "Notification",
+      "fields": 11
+    },
+    {
+      "name": "Bookmark",
+      "fields": 6
+    },
+    {
+      "name": "ReadingStreak",
+      "fields": 9
+    }
+  ],
+  "clientComponents": [
+    {
+      "name": "ai-writing-assistant",
+      "file": "components/ai-writing-assistant.tsx",
+      "fetchesCalled": [
+        "/api/ai",
+        "/api/ai"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "analytics-dashboard",
+      "file": "components/analytics-dashboard.tsx",
+      "fetchesCalled": [
+        "/api/analytics/engagement-overview"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "billing-client",
+      "file": "components/billing-client.tsx",
+      "fetchesCalled": [
+        "/api/billing/portal"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "branding-client",
+      "file": "components/branding-client.tsx",
+      "fetchesCalled": [
+        "/api/branding",
+        "/api/branding"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "card-manager",
+      "file": "components/card-manager.tsx",
+      "fetchesCalled": [
+        "/api/cards",
+        "/api/cards/${cardId}",
+        "/api/cards/reorder",
+        "/api/cards/:param"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "chat-page-client",
+      "file": "components/chat-page-client.tsx",
+      "fetchesCalled": [
+        "/api/chat/direct",
+        "/api/chat/threads?publicationId=${pub.id}",
+        "/api/chat/direct/${conversation.id}",
+        "/api/chat/direct/${conversation.id}",
+        "/api/chat/threads?publicationId=${publication.id}",
+        "/api/chat/threads",
+        "/api/chat/threads?publicationId=:param",
+        "/api/chat/direct/:param"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "chat-space",
+      "file": "components/chat-space.tsx",
+      "fetchesCalled": [
+        "/api/chat/threads?publicationId=${publicationId}",
+        "/api/chat/threads",
+        "/api/chat/threads/${thread.id}",
+        "/api/chat/threads/${thread.id}",
+        "/api/chat/threads/${thread.id}",
+        "/api/chat/threads/${thread.id}",
+        "/api/chat/replies",
+        "/api/chat/replies",
+        "/api/chat/replies/${reply.id}",
+        "/api/chat/threads?publicationId=:param",
+        "/api/chat/threads/:param",
+        "/api/chat/replies/:param"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "connections-client",
+      "file": "components/connections-client.tsx",
+      "fetchesCalled": [
+        "/api/users/follow",
+        "/api/users/follow"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "contextual-cards-sidebar",
+      "file": "components/contextual-cards-sidebar.tsx",
+      "fetchesCalled": [
+        "/api/users/${encodeURIComponent(authorUsername)}/cards",
+        "/api/cards/${cardId}/click",
+        "/api/users/:param/cards",
+        "/api/cards/:param/click"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "custom-subscribe-client",
+      "file": "components/custom-subscribe-client.tsx",
+      "fetchesCalled": [
+        "/api/subscribe"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "email-preview-modal",
+      "file": "components/email-preview-modal.tsx",
+      "fetchesCalled": [
+        "/api/campaigns/test"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "engagement-bar",
+      "file": "components/engagement-bar.tsx",
+      "fetchesCalled": [
+        "/api/posts/view",
+        "/api/posts/${postId}/like?email=${encodeURIComponent(email)}",
+        "/api/posts/${postId}/restack?email=${encodeURIComponent(email)}",
+        "/api/users/follow?publicationId=${publicationId}&email=${encodeURIComponent(email)}",
+        "/api/posts/${postId}/like",
+        "/api/posts/${postId}/restack",
+        "/api/posts/${postId}/comments",
+        "/api/users/follow?followedEmail=${encodeURIComponent(commenterEmail)}&email=${encodeURIComponent(email)}",
+        "/api/posts/${postId}/comments",
+        "/api/users/follow",
+        "/api/users/mute",
+        "/api/users/block",
+        "/api/users/follow",
+        "/api/users/mute",
+        "/api/users/block",
+        "/api/posts/${postId}/report",
+        "/api/posts/:param/like?email=:param",
+        "/api/posts/:param/restack?email=:param",
+        "/api/users/follow?publicationId=:param&email=:param",
+        "/api/posts/:param/like",
+        "/api/posts/:param/restack",
+        "/api/posts/:param/comments",
+        "/api/users/follow?followedEmail=:param&email=:param",
+        "/api/posts/:param/report"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "notification-bell",
+      "file": "components/notification-bell.tsx",
+      "fetchesCalled": [
+        "/api/notifications",
+        "/api/notifications"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "paywall-gate",
+      "file": "components/paywall-gate.tsx",
+      "fetchesCalled": [
+        "/api/posts/${postId}/access",
+        "/api/posts/:param/access"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "post-import-client",
+      "file": "components/post-import-client.tsx",
+      "fetchesCalled": [
+        "/api/posts/import",
+        "/api/posts/import"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "profile-client",
+      "file": "components/profile-client.tsx",
+      "fetchesCalled": [
+        "/api/branding"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "public-profile-client",
+      "file": "components/public-profile-client.tsx",
+      "fetchesCalled": [
+        "/api/chat/direct",
+        "/api/users/follow"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "public-sponsor-client",
+      "file": "components/public-sponsor-client.tsx",
+      "fetchesCalled": [
+        "/api/sponsorships/inquire"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "referral-dashboard",
+      "file": "components/referral-dashboard.tsx",
+      "fetchesCalled": [
+        "/api/referrals/codes?publicationId=${publicationId}",
+        "/api/referrals/codes",
+        "/api/referrals/codes?publicationId=:param"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "referral-landing-client",
+      "file": "components/referral-landing-client.tsx",
+      "fetchesCalled": [
+        "/api/subscribe"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "revenue-overview",
+      "file": "components/revenue-overview.tsx",
+      "fetchesCalled": [
+        "/api/monetize/revenue?publicationId=${encodeURIComponent(publicationId)}",
+        "/api/monetize/revenue?publicationId=:param"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "schedule-send-picker",
+      "file": "components/schedule-send-picker.tsx",
+      "fetchesCalled": [
+        "/api/campaigns/schedule",
+        "/api/campaigns/schedule"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "search-modal",
+      "file": "components/search-modal.tsx",
+      "fetchesCalled": [
+        "/api/public/homepage",
+        "/api/search?q=${encodeURIComponent(searchQuery)}",
+        "/api/search?q=:param"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "settings-client",
+      "file": "components/settings-client.tsx",
+      "fetchesCalled": [
+        "/api/settings",
+        "/api/jobs/toggle",
+        "/api/settings"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "sponsorship-manager",
+      "file": "components/sponsorship-manager.tsx",
+      "fetchesCalled": [
+        "/api/sponsorships/slots?publicationId=${publicationId}",
+        "/api/sponsorships/slots",
+        "/api/sponsorships/${sponsorshipId}/confirm",
+        "/api/sponsorships/${sponsorshipId}/deliver",
+        "/api/sponsorships/slots?publicationId=:param",
+        "/api/sponsorships/:param/confirm",
+        "/api/sponsorships/:param/deliver"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "subscribe-button",
+      "file": "components/subscribe-button.tsx",
+      "fetchesCalled": [
+        "/api/subscribe"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "subscribe-form",
+      "file": "components/subscribe-form.tsx",
+      "fetchesCalled": [
+        "/api/subscribe"
+      ],
+      "serverActionsCalled": []
+    },
+    {
+      "name": "upgrade-modal",
+      "file": "components/upgrade-modal.tsx",
+      "fetchesCalled": [
+        "/api/billing/create-checkout"
+      ],
+      "serverActionsCalled": []
+    }
+  ],
+  "unwiredApiRoutes": [
+    {
+      "route": "/api/admin/sync-subscriptions",
+      "file": "app/api/admin/sync-subscriptions/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/analytics/campaign-stats",
+      "file": "app/api/analytics/campaign-stats/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/analytics/subscriber-growth",
+      "file": "app/api/analytics/subscriber-growth/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/auth/[...nextauth]",
+      "file": "app/api/auth/[...nextauth]/route.ts",
+      "methods": []
+    },
+    {
+      "route": "/api/bookmarks",
+      "file": "app/api/bookmarks/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/bookmarks/[postId]",
+      "file": "app/api/bookmarks/[postId]/route.ts",
+      "methods": [
+        "GET",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/campaigns/[id]/preview",
+      "file": "app/api/campaigns/[id]/preview/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/campaigns/[id]",
+      "file": "app/api/campaigns/[id]/route.ts",
+      "methods": [
+        "GET",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/campaigns/[id]/spam-check",
+      "file": "app/api/campaigns/[id]/spam-check/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/campaigns/[id]/status",
+      "file": "app/api/campaigns/[id]/status/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/challenges/requests/[id]/respond",
+      "file": "app/api/challenges/requests/[id]/respond/route.ts",
+      "methods": [
+        "POST",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/challenges/requests/[id]",
+      "file": "app/api/challenges/requests/[id]/route.ts",
+      "methods": [
+        "GET",
+        "DELETE",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/challenges/submissions/[id]",
+      "file": "app/api/challenges/submissions/[id]/route.ts",
+      "methods": [
+        "DELETE",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/challenges/[id]",
+      "file": "app/api/challenges/[id]/route.ts",
+      "methods": [
+        "GET",
+        "DELETE",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/challenges/[id]/submissions",
+      "file": "app/api/challenges/[id]/submissions/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/chat/reactions",
+      "file": "app/api/chat/reactions/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/chat/settings",
+      "file": "app/api/chat/settings/route.ts",
+      "methods": [
+        "GET",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/drip/sequences",
+      "file": "app/api/drip/sequences/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/drip/sequences/[id]/enroll",
+      "file": "app/api/drip/sequences/[id]/enroll/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/drip/sequences/[id]",
+      "file": "app/api/drip/sequences/[id]/route.ts",
+      "methods": [
+        "DELETE",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/drip/sequences/[id]/steps",
+      "file": "app/api/drip/sequences/[id]/steps/route.ts",
+      "methods": [
+        "GET",
+        "POST",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/health",
+      "file": "app/api/health/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/jobs/profile",
+      "file": "app/api/jobs/profile/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/jobs/[id]/apply",
+      "file": "app/api/jobs/[id]/apply/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/jobs/[id]",
+      "file": "app/api/jobs/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/mentorship/mentors/[id]",
+      "file": "app/api/mentorship/mentors/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/mentorship/plans/[id]",
+      "file": "app/api/mentorship/plans/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/mentorship/plans/[id]/subscribe",
+      "file": "app/api/mentorship/plans/[id]/subscribe/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/mentorship/programs/[id]/enroll",
+      "file": "app/api/mentorship/programs/[id]/enroll/route.ts",
+      "methods": [
+        "POST",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/mentorship/programs/[id]",
+      "file": "app/api/mentorship/programs/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/mentorship/reviews/[id]",
+      "file": "app/api/mentorship/reviews/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PUT",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/mentorship/sessions/[id]",
+      "file": "app/api/mentorship/sessions/[id]/route.ts",
+      "methods": [
+        "GET",
+        "PUT"
+      ]
+    },
+    {
+      "route": "/api/monetize/products/upload-file",
+      "file": "app/api/monetize/products/upload-file/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/orders/[id]/download",
+      "file": "app/api/orders/[id]/download/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/publications",
+      "file": "app/api/publications/route.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/reader/checkout",
+      "file": "app/api/reader/checkout/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/referrals/[code]/stats",
+      "file": "app/api/referrals/[code]/stats/route.ts",
+      "methods": [
+        "GET",
+        "PATCH"
+      ]
+    },
+    {
+      "route": "/api/subscribers/import",
+      "file": "app/api/subscribers/import/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/subscribers/me",
+      "file": "app/api/subscribers/me/route.ts",
+      "methods": [
+        "GET",
+        "DELETE"
+      ]
+    },
+    {
+      "route": "/api/track/click/[campaignId]/[subscriberId]",
+      "file": "app/api/track/click/[campaignId]/[subscriberId]/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/track/open/[campaignId]/[subscriberId]",
+      "file": "app/api/track/open/[campaignId]/[subscriberId]/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/webhooks/razorpay",
+      "file": "app/api/webhooks/razorpay/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/webhooks/resend",
+      "file": "app/api/webhooks/resend/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/webhooks/stripe",
+      "file": "app/api/webhooks/stripe/route.ts",
+      "methods": [
+        "POST"
+      ]
+    }
+  ],
+  "unwiredPages": [
+    {
+      "route": "/chat",
+      "file": "app/chat/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/analytics",
+      "file": "app/dashboard/analytics/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/billing",
+      "file": "app/dashboard/billing/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/branding",
+      "file": "app/dashboard/branding/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/campaigns",
+      "file": "app/dashboard/campaigns/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/cards",
+      "file": "app/dashboard/cards/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/chat",
+      "file": "app/dashboard/chat/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/export",
+      "file": "app/dashboard/export/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/jobs/new",
+      "file": "app/dashboard/jobs/new/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/jobs",
+      "file": "app/dashboard/jobs/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/monetize",
+      "file": "app/dashboard/monetize/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/monetize/sponsorships",
+      "file": "app/dashboard/monetize/sponsorships/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/monetize/subscriptions",
+      "file": "app/dashboard/monetize/subscriptions/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard",
+      "file": "app/dashboard/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/posts/import",
+      "file": "app/dashboard/posts/import/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/posts",
+      "file": "app/dashboard/posts/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/profile/connections",
+      "file": "app/dashboard/profile/connections/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/profile",
+      "file": "app/dashboard/profile/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/referrals",
+      "file": "app/dashboard/referrals/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/settings",
+      "file": "app/dashboard/settings/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/subscribers/import",
+      "file": "app/dashboard/subscribers/import/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/dashboard/subscribers",
+      "file": "app/dashboard/subscribers/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/explore",
+      "file": "app/explore/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/home",
+      "file": "app/home/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/jobs",
+      "file": "app/jobs/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/jobs/[slug]",
+      "file": "app/jobs/[slug]/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/library",
+      "file": "app/library/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/mentorship/how-it-works",
+      "file": "app/mentorship/how-it-works/page.tsx",
+      "isServerComponent": false,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/",
+      "file": "app/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/posts/[slug]",
+      "file": "app/posts/[slug]/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/profile",
+      "file": "app/profile/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/r/[code]",
+      "file": "app/r/[code]/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/stats",
+      "file": "app/stats/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/u/[handle]",
+      "file": "app/u/[handle]/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/user-posts",
+      "file": "app/user-posts/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/[publicationSlug]/sponsor",
+      "file": "app/[publicationSlug]/sponsor/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    },
+    {
+      "route": "/[publicationSlug]/subscribe",
+      "file": "app/[publicationSlug]/subscribe/page.tsx",
+      "isServerComponent": true,
+      "fetchesCalled": [],
+      "actionsCalled": []
+    }
+  ]
+}
